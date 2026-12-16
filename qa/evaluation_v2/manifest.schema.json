@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "independent-evaluation-v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_cases": {
+      "const": 20,
+      "title": "Target Cases",
+      "type": "integer"
+    },
+    "baseline_v1_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Baseline V1 Manifest Sha256",
+      "type": "string"
+    },
+    "rubric_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Rubric Sha256",
+      "type": "string"
+    },
+    "case_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Case Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "target_cases",
+    "baseline_v1_manifest_sha256",
+    "rubric_sha256",
+    "case_ids"
+  ],
+  "title": "V2Manifest",
+  "type": "object"
+}

@@ -1,0 +1,602 @@
+{
+  "$defs": {
+    "AcademicRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "description": "ID of an existing education claim in claims",
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "institution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Institution"
+        },
+        "qualification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Qualification"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original grade only: for GPA 8.2/10 use 8.2; never convert",
+          "title": "Grade"
+        },
+        "grade_scale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Explicit grading maximum/system: for GPA 8.2/10 use 10",
+          "title": "Grade Scale"
+        }
+      },
+      "required": [
+        "claim_id",
+        "institution",
+        "qualification",
+        "grade",
+        "grade_scale"
+      ],
+      "title": "AcademicRecord",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ClaimAttribution": {
+      "enum": [
+        "student",
+        "team",
+        "other",
+        "unknown"
+      ],
+      "title": "ClaimAttribution",
+      "type": "string"
+    },
+    "ClaimPresence": {
+      "enum": [
+        "reported_present",
+        "reported_absent",
+        "unknown"
+      ],
+      "title": "ClaimPresence",
+      "type": "string"
+    },
+    "Clarification": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Claim Id"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "question",
+        "reason"
+      ],
+      "title": "Clarification",
+      "type": "object"
+    },
+    "CompetencySuggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "claim_id": {
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "competency_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Competency Id"
+        },
+        "observed_skill": {
+          "minLength": 1,
+          "title": "Observed Skill",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "claim_id",
+        "competency_id",
+        "observed_skill",
+        "rationale",
+        "citations"
+      ],
+      "title": "CompetencySuggestion",
+      "type": "object"
+    },
+    "ContextKind": {
+      "enum": [
+        "tool",
+        "domain",
+        "concept"
+      ],
+      "title": "ContextKind",
+      "type": "string"
+    },
+    "DuplicateGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_claim_id": {
+          "minLength": 1,
+          "title": "Canonical Claim Id",
+          "type": "string"
+        },
+        "duplicate_claim_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Duplicate Claim Ids",
+          "type": "array"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "canonical_claim_id",
+        "duplicate_claim_ids",
+        "explanation"
+      ],
+      "title": "DuplicateGroup",
+      "type": "object"
+    },
+    "EvidenceCategory": {
+      "enum": [
+        "project",
+        "work",
+        "research",
+        "publication",
+        "coursework",
+        "education",
+        "activity",
+        "other"
+      ],
+      "title": "EvidenceCategory",
+      "type": "string"
+    },
+    "Judgment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "claim_id": {
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "dimension": {
+          "minLength": 1,
+          "title": "Dimension",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "claim_id",
+        "dimension",
+        "label",
+        "rationale",
+        "citations"
+      ],
+      "title": "Judgment",
+      "type": "object"
+    },
+    "RecognizedContext": {
+      "additionalProperties": false,
+      "description": "Cited terminology only; never a demonstrated skill or scoring input.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "claim_id": {
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ContextKind"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "claim_id",
+        "kind",
+        "label",
+        "rationale",
+        "citations"
+      ],
+      "title": "RecognizedContext",
+      "type": "object"
+    },
+    "ReviewLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "understanding": {
+          "$ref": "#/$defs/UnderstandingDraft"
+        },
+        "support_review": {
+          "$ref": "#/$defs/SupportReview"
+        },
+        "demonstrated_methods": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Demonstrated Methods",
+          "type": "array"
+        }
+      },
+      "required": [
+        "understanding",
+        "support_review",
+        "demonstrated_methods"
+      ],
+      "title": "ReviewLabel",
+      "type": "object"
+    },
+    "SourcedClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/EvidenceCategory"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "attribution": {
+          "$ref": "#/$defs/ClaimAttribution",
+          "default": "unknown"
+        },
+        "presence": {
+          "$ref": "#/$defs/ClaimPresence",
+          "default": "reported_present"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "duplicate_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duplicate Of"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "statement",
+        "citations",
+        "duplicate_of"
+      ],
+      "title": "SourcedClaim",
+      "type": "object"
+    },
+    "SupportCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/SupportVerdict"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_id",
+        "verdict",
+        "explanation"
+      ],
+      "title": "SupportCheck",
+      "type": "object"
+    },
+    "SupportReview": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/SupportCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "duplicate_groups": {
+          "items": {
+            "$ref": "#/$defs/DuplicateGroup"
+          },
+          "title": "Duplicate Groups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "checks"
+      ],
+      "title": "SupportReview",
+      "type": "object"
+    },
+    "SupportVerdict": {
+      "enum": [
+        "supported",
+        "unsupported",
+        "uncertain"
+      ],
+      "title": "SupportVerdict",
+      "type": "string"
+    },
+    "UnderstandingDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/SourcedClaim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "academics": {
+          "items": {
+            "$ref": "#/$defs/AcademicRecord"
+          },
+          "title": "Academics",
+          "type": "array"
+        },
+        "judgments": {
+          "items": {
+            "$ref": "#/$defs/Judgment"
+          },
+          "title": "Judgments",
+          "type": "array"
+        },
+        "competencies": {
+          "items": {
+            "$ref": "#/$defs/CompetencySuggestion"
+          },
+          "title": "Competencies",
+          "type": "array"
+        },
+        "contexts": {
+          "items": {
+            "$ref": "#/$defs/RecognizedContext"
+          },
+          "title": "Contexts",
+          "type": "array"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/Clarification"
+          },
+          "title": "Questions",
+          "type": "array"
+        },
+        "unassessed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unassessed",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claims",
+        "academics",
+        "judgments",
+        "competencies",
+        "questions",
+        "unassessed"
+      ],
+      "title": "UnderstandingDraft",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "reviewer_id": {
+      "minLength": 1,
+      "title": "Reviewer Id",
+      "type": "string"
+    },
+    "reviewed_at": {
+      "format": "date-time",
+      "title": "Reviewed At",
+      "type": "string"
+    },
+    "source_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Digest",
+      "type": "string"
+    },
+    "rubric_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Rubric Sha256",
+      "type": "string"
+    },
+    "source_first": {
+      "title": "Source First",
+      "type": "boolean"
+    },
+    "answers_hidden": {
+      "title": "Answers Hidden",
+      "type": "boolean"
+    },
+    "independent_of_development": {
+      "title": "Independent Of Development",
+      "type": "boolean"
+    },
+    "label": {
+      "$ref": "#/$defs/ReviewLabel"
+    }
+  },
+  "required": [
+    "case_id",
+    "reviewer_id",
+    "reviewed_at",
+    "source_digest",
+    "rubric_sha256",
+    "source_first",
+    "answers_hidden",
+    "independent_of_development",
+    "label"
+  ],
+  "title": "IndependentReview",
+  "type": "object"
+}

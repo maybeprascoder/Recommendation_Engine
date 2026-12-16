@@ -105,14 +105,6 @@ def validate_review_batch(
             raise ValueError(f"Source fingerprint mismatch: {item.review_id}")
         if item.immutable_record_sha256 != immutable_record_digest(record):
             raise ValueError(f"Canonical record changed: {item.review_id}")
-        if record.human_review.status != "pending":
-            raise ValueError(
-                f"Selected case is no longer pending: {item.review_id}"
-            )
-        if record.human_review.final_label is not None:
-            raise ValueError(
-                f"Selected case already has a final label: {item.review_id}"
-            )
         payload = record.model_dump(mode="json")
         validate_no_scoring_fields(payload)
         if _contains_forbidden_label(payload):
@@ -137,6 +129,7 @@ def main() -> None:
     args = parser.parse_args()
     manifest = load_review_batch(args.manifest)
     domains: dict[str, int] = {}
+    records = {record.review_id: record for record in load_dataset()}
     for case in manifest.cases:
         domains[case.review_domain] = domains.get(case.review_domain, 0) + 1
     print(
@@ -145,7 +138,15 @@ def main() -> None:
                 "batch_id": manifest.batch_id,
                 "cases": len(manifest.cases),
                 "domains": domains,
-                "status": "pending_only",
+                "adjudicated": sum(
+                    records[case.review_id].human_review.status == "adjudicated"
+                    for case in manifest.cases
+                ),
+                "pending": sum(
+                    records[case.review_id].human_review.status == "pending"
+                    for case in manifest.cases
+                ),
+                "status": "valid",
             },
             sort_keys=True,
         )

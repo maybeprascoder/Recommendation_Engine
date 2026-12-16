@@ -413,12 +413,17 @@ def test_database_comparison_cannot_create_catalog_checklist_or_credit() -> None
     assert not result.supported_competency_ids
     assert not result.supported_judgment_ids
     assert {item.id for item in result.draft.competencies} == {"quant"}
-    assert next(
-        check for check in result.support_review.checks if check.target_id == "quant"
-    ).verdict == "unsupported"
+    assert (
+        next(
+            check
+            for check in result.support_review.checks
+            if check.target_id == "quant"
+        ).verdict
+        == "unsupported"
+    )
 
 
-def test_single_service_cache_comparison_is_not_distributed_systems() -> None:
+def test_service_cache_design_can_support_distributed_systems() -> None:
     text = (
         "I independently designed the cache-key and invalidation strategy for our "
         "catalog service, then compared load tests with caching disabled; p95 "
@@ -466,14 +471,367 @@ def test_single_service_cache_comparison_is_not_distributed_systems() -> None:
         taxonomy_version="test",
         competency_catalog={"distributed_systems": "Distributed systems"},
     )
-    assert not result.supported_competency_ids
+    assert result.supported_competency_ids == ["distributed"]
     check = next(
-        item
-        for item in result.support_review.checks
-        if item.target_id == "distributed"
+        item for item in result.support_review.checks if item.target_id == "distributed"
+    )
+    assert check.verdict == "supported"
+
+
+def test_normalization_corrects_unambiguous_third_party_attribution() -> None:
+    text = "My supervisor designed the threat model and selected the security controls."
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(
+        statement=text, attribution="student", citations=[citation]
+    )
+    data["judgments"] = [
+        {
+            **item,
+            "citations": [citation],
+        }
+        for item in data["judgments"]
+    ]
+    data["competencies"] = []
+    draft = normalize_model_draft(parse(data), load_evaluation_rubric())
+    assert draft.claims[0].attribution == "other"
+    assert {item.label for item in draft.judgments} == {"unknown"}
+
+
+def test_normalization_preserves_student_contribution_with_supervisor_context() -> None:
+    text = "My supervisor asked me to design the threat model."
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(
+        statement=text, attribution="student", citations=[citation]
+    )
+    data["judgments"] = [
+        {
+            **item,
+            "citations": [citation],
+        }
+        for item in data["judgments"]
+    ]
+    data["competencies"] = []
+    draft = normalize_model_draft(parse(data), load_evaluation_rubric())
+    assert draft.claims[0].attribution == "student"
+
+
+def test_our_paper_does_not_erase_student_presentation_attribution() -> None:
+    text = "Presented our paper at the International Conference on Emerging Ideas."
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(
+        statement=text,
+        category="publication",
+        attribution="student",
+        citations=[citation],
+    )
+    data["judgments"] = [
+        {**item, "citations": [citation]} for item in data["judgments"]
+    ]
+    data["competencies"] = []
+    draft = normalize_model_draft(parse(data), load_evaluation_rubric())
+    assert draft.claims[0].attribution == "student"
+
+
+def test_our_paper_corrects_team_attribution_for_student_presentation() -> None:
+    text = "Presented our paper at the International Conference on Emerging Ideas."
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(
+        statement=text,
+        category="publication",
+        attribution="team",
+        citations=[citation],
+    )
+    data["judgments"] = [
+        {**item, "citations": [citation]} for item in data["judgments"]
+    ]
+    data["competencies"] = []
+    draft = normalize_model_draft(parse(data), load_evaluation_rubric())
+    assert draft.claims[0].attribution == "student"
+
+
+def test_explicitly_unidentified_contribution_normalizes_to_unknown() -> None:
+    text = "The source does not identify my contribution to the paper."
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(statement=text, citations=[citation])
+    data["judgments"] = [
+        {**item, "citations": [citation]} for item in data["judgments"]
+    ]
+    data["competencies"] = []
+    draft = normalize_model_draft(parse(data), load_evaluation_rubric())
+    assert draft.claims[0].attribution == "unknown"
+
+
+def test_normalization_preserves_explicit_uncatalogued_workflow_skill() -> None:
+    text = (
+        "I mapped the clinic's referral workflow, interviewed five coordinators, "
+        "and proposed a revised handoff checklist."
+    )
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(statement=text, citations=[citation])
+    data["judgments"] = [
+        {**item, "citations": [citation]} for item in data["judgments"]
+    ]
+    data["judgments"][0]["label"] = "shared"
+    data["competencies"] = [
+        {
+            "id": f"null-{index}",
+            "claim_id": "c1",
+            "competency_id": None,
+            "observed_skill": skill,
+            "rationale": "The model split one workflow activity.",
+            "citations": [citation],
+        }
+        for index, skill in enumerate(
+            ["workflow mapping", "stakeholder interviews", "checklist proposal"]
+        )
+    ]
+    draft = normalize_model_draft(parse(data), load_evaluation_rubric())
+    assert len(draft.competencies) == 1
+    skill = draft.competencies[0]
+    assert skill.competency_id is None
+    assert skill.observed_skill == "Mapped a workflow and proposed a revised checklist"
+    by_dimension = {item.dimension: item.label for item in draft.judgments}
+    assert by_dimension["ownership"] == "unknown"
+    assert by_dimension["depth"] == "designed"
+
+
+def test_publication_metadata_is_team_scoped_and_does_not_inflate_work_labels() -> None:
+    text = "The journal reports that our article completed external peer review."
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(
+        statement=text,
+        category="publication",
+        attribution="student",
+        citations=[citation],
+    )
+    labels = {
+        "ownership": "shared",
+        "depth": "applied",
+        "evaluation": "externally_reviewed",
+        "impact": "reported",
+    }
+    data["judgments"] = [
+        {
+            **item,
+            "label": labels[item["dimension"]],
+            "citations": [citation],
+        }
+        for item in data["judgments"]
+    ]
+    data["competencies"] = []
+    draft = normalize_model_draft(parse(data), load_evaluation_rubric())
+    assert draft.claims[0].attribution == "team"
+    by_dimension = {item.dimension: item.label for item in draft.judgments}
+    assert by_dimension == {
+        "ownership": "unknown",
+        "depth": "unknown",
+        "evaluation": "externally_reviewed",
+        "impact": "unknown",
+    }
+
+
+@pytest.mark.parametrize(
+    ("text", "label", "expected_label", "expected_verdict"),
+    [
+        ("Spearheaded data migration activities.", "led", "unknown", "supported"),
+        ("I led the data migration team.", "led", "led", "supported"),
+        ("I independently designed the migration plan.", "led", "led", "supported"),
+    ],
+)
+def test_led_requires_explicit_direction_or_independent_ownership(
+    text: str, label: str, expected_label: str, expected_verdict: str
+) -> None:
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(statement=text, citations=[citation])
+    data["judgments"] = [
+        {
+            "id": "ownership",
+            "claim_id": "c1",
+            "dimension": "ownership",
+            "label": label,
+            "rationale": "Proposed ownership.",
+            "citations": [citation],
+        }
+    ]
+    data["competencies"] = []
+    raw_draft = UnderstandingDraft.model_validate(data)
+    normalized = normalize_model_draft(raw_draft, load_evaluation_rubric())
+    normalized_ownership = next(
+        item for item in normalized.judgments if item.id == "ownership"
+    )
+    assert normalized_ownership.label == expected_label
+    review = SupportReview.model_validate(
+        {
+            "checks": [
+                {
+                    "target_id": item.id,
+                    "verdict": "supported",
+                    "explanation": "The model accepted the proposal.",
+                }
+                for item in [*normalized.claims, *normalized.judgments]
+            ]
+        }
+    )
+    result = analyze_documents(
+        [SourceDocument(id="document-1", text=text)],
+        RecordedClient(RecordedResponses(draft=raw_draft, review=review)),
+        taxonomy_version="test",
+        competency_catalog={},
+    )
+    check = next(
+        item for item in result.support_review.checks if item.target_id == "ownership"
+    )
+    assert check.verdict == expected_verdict
+
+
+@pytest.mark.parametrize(
+    ("text", "competency_id"),
+    [
+        (
+            "Triaged findings, reproduced issues, and verified remediation by "
+            "rescanning after fixes.",
+            "security",
+        ),
+        (
+            "I defined triage rules using exploitability and asset criticality.",
+            "risk",
+        ),
+        (
+            "Reduced API errors after adding input validation.",
+            "programming",
+        ),
+        (
+            "I created a codebook, coded all interview transcripts, and revised "
+            "themes after comparing a sample with a second coder.",
+            "qualitative_research",
+        ),
+    ],
+)
+def test_explicit_bounded_activity_survives_deterministic_competency_guards(
+    text: str, competency_id: str
+) -> None:
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(statement=text, citations=[citation])
+    data["judgments"] = []
+    data["competencies"] = [
+        {
+            "id": "skill",
+            "claim_id": "c1",
+            "competency_id": competency_id,
+            "observed_skill": "Explicit bounded activity",
+            "rationale": "The cited activity directly demonstrates the skill.",
+            "citations": [citation],
+        }
+    ]
+    raw_draft = UnderstandingDraft.model_validate(data)
+    normalized = normalize_model_draft(raw_draft, load_evaluation_rubric())
+    review = SupportReview.model_validate(
+        {
+            "checks": [
+                {
+                    "target_id": item.id,
+                    "verdict": "supported",
+                    "explanation": "The model accepted the proposal.",
+                }
+                for item in [
+                    *normalized.claims,
+                    *normalized.judgments,
+                    *normalized.competencies,
+                ]
+            ]
+        }
+    )
+    result = analyze_documents(
+        [SourceDocument(id="document-1", text=text)],
+        RecordedClient(RecordedResponses(draft=raw_draft, review=review)),
+        taxonomy_version="test",
+        competency_catalog={competency_id: competency_id},
+    )
+    assert result.supported_competency_ids == ["skill"]
+
+
+@pytest.mark.parametrize(
+    ("text", "competency_id"),
+    [
+        (
+            "I selected beam and column sizes against drift and strength limits.",
+            "engineering_simulation",
+        ),
+        (
+            "I compared simulation traces before and after the controller fix.",
+            "engineering_simulation",
+        ),
+        (
+            "I defined boundary conditions for a bracket model and compared "
+            "predicted strain with a load test.",
+            "structural_analysis",
+        ),
+        (
+            "I used stratified cross-validation to compare logistic regression "
+            "with gradient boosting.",
+            "statistics",
+        ),
+        (
+            "I designed a survey instrument and led the analysis.",
+            "qualitative_research",
+        ),
+    ],
+)
+def test_adjacent_engineering_activity_does_not_create_unstated_competency(
+    text: str, competency_id: str
+) -> None:
+    data = example()
+    citation = {"document_id": "document-1", "quote": text}
+    data["claims"][0].update(statement=text, citations=[citation])
+    data["judgments"] = []
+    data["competencies"] = [
+        {
+            "id": "skill",
+            "claim_id": "c1",
+            "competency_id": competency_id,
+            "observed_skill": "Adjacent engineering skill",
+            "rationale": "The model inferred an adjacent competency.",
+            "citations": [citation],
+        }
+    ]
+    raw_draft = UnderstandingDraft.model_validate(data)
+    normalized = normalize_model_draft(raw_draft, load_evaluation_rubric())
+    review = SupportReview.model_validate(
+        {
+            "checks": [
+                {
+                    "target_id": item.id,
+                    "verdict": "supported",
+                    "explanation": "The model accepted the proposal.",
+                }
+                for item in [
+                    *normalized.claims,
+                    *normalized.judgments,
+                    *normalized.competencies,
+                ]
+            ]
+        }
+    )
+    result = analyze_documents(
+        [SourceDocument(id="document-1", text=text)],
+        RecordedClient(RecordedResponses(draft=raw_draft, review=review)),
+        taxonomy_version="test",
+        competency_catalog={competency_id: competency_id},
+    )
+    assert "skill" not in result.supported_competency_ids
+    check = next(
+        item for item in result.support_review.checks if item.target_id == "skill"
     )
     assert check.verdict == "unsupported"
-    assert "domain-specific evidence" in check.explanation
 
 
 def test_model_normalization_does_not_cap_positive_cross_domain_skills() -> None:

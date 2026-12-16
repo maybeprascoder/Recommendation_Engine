@@ -1,0 +1,76 @@
+{
+  "$defs": {
+    "ClearanceVerdict": {
+      "enum": [
+        "clear_after_manual_review",
+        "exclude_overlap_or_uncertain_origin"
+      ],
+      "title": "ClearanceVerdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "reviewer_id": {
+      "minLength": 1,
+      "title": "Reviewer Id",
+      "type": "string"
+    },
+    "reviewed_at": {
+      "format": "date-time",
+      "title": "Reviewed At",
+      "type": "string"
+    },
+    "source_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Digest",
+      "type": "string"
+    },
+    "baseline_v1_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Baseline V1 Manifest Sha256",
+      "type": "string"
+    },
+    "screened_all_500": {
+      "title": "Screened All 500",
+      "type": "boolean"
+    },
+    "compared_case_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Compared Case Ids",
+      "type": "array"
+    },
+    "verdict": {
+      "$ref": "#/$defs/ClearanceVerdict"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "independent_of_development": {
+      "title": "Independent Of Development",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "case_id",
+    "reviewer_id",
+    "reviewed_at",
+    "source_digest",
+    "baseline_v1_manifest_sha256",
+    "screened_all_500",
+    "compared_case_ids",
+    "verdict",
+    "rationale",
+    "independent_of_development"
+  ],
+  "title": "SemanticClearance",
+  "type": "object"
+}

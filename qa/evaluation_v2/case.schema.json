@@ -1,0 +1,211 @@
+{
+  "$defs": {
+    "CollectionChannel": {
+      "enum": [
+        "student_direct",
+        "institutional_partner",
+        "consented_archive"
+      ],
+      "title": "CollectionChannel",
+      "type": "string"
+    },
+    "CollectionProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "participant_key": {
+          "pattern": "^p-[0-9a-f]{16}$",
+          "title": "Participant Key",
+          "type": "string"
+        },
+        "lineage_key": {
+          "pattern": "^ln-[0-9a-f]{16}$",
+          "title": "Lineage Key",
+          "type": "string"
+        },
+        "channel": {
+          "$ref": "#/$defs/CollectionChannel"
+        },
+        "collector_id": {
+          "minLength": 1,
+          "title": "Collector Id",
+          "type": "string"
+        },
+        "collected_at": {
+          "format": "date-time",
+          "title": "Collected At",
+          "type": "string"
+        },
+        "consent_record_ref": {
+          "minLength": 1,
+          "title": "Consent Record Ref",
+          "type": "string"
+        },
+        "permission_scope": {
+          "const": "evaluation_review_only",
+          "title": "Permission Scope",
+          "type": "string"
+        },
+        "anonymized_by": {
+          "minLength": 1,
+          "title": "Anonymized By",
+          "type": "string"
+        },
+        "anonymized_at": {
+          "format": "date-time",
+          "title": "Anonymized At",
+          "type": "string"
+        },
+        "privacy_checked_by": {
+          "minLength": 1,
+          "title": "Privacy Checked By",
+          "type": "string"
+        },
+        "privacy_checked_at": {
+          "format": "date-time",
+          "title": "Privacy Checked At",
+          "type": "string"
+        },
+        "originality_attested_by": {
+          "minLength": 1,
+          "title": "Originality Attested By",
+          "type": "string"
+        },
+        "originality_attested_at": {
+          "format": "date-time",
+          "title": "Originality Attested At",
+          "type": "string"
+        },
+        "no_development_reuse_attested": {
+          "title": "No Development Reuse Attested",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "participant_key",
+        "lineage_key",
+        "channel",
+        "collector_id",
+        "collected_at",
+        "consent_record_ref",
+        "permission_scope",
+        "anonymized_by",
+        "anonymized_at",
+        "privacy_checked_by",
+        "privacy_checked_at",
+        "originality_attested_by",
+        "originality_attested_at",
+        "no_development_reuse_attested"
+      ],
+      "title": "CollectionProvenance",
+      "type": "object"
+    },
+    "EvidenceDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "anonymized_text": {
+          "minLength": 1,
+          "title": "Anonymized Text",
+          "type": "string"
+        },
+        "text_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Text Sha256",
+          "type": "string"
+        },
+        "original_artifact_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Original Artifact Sha256",
+          "type": "string"
+        },
+        "secure_original_ref": {
+          "minLength": 1,
+          "title": "Secure Original Ref",
+          "type": "string"
+        },
+        "extraction_method": {
+          "minLength": 1,
+          "title": "Extraction Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "kind",
+        "anonymized_text",
+        "text_sha256",
+        "original_artifact_sha256",
+        "secure_original_ref",
+        "extraction_method"
+      ],
+      "title": "EvidenceDocument",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "resume",
+        "academic_project",
+        "research_description",
+        "internship",
+        "publication",
+        "other_student_evidence"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "independent-evaluation-case-v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^ev2-[0-9a-f]{12}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "blind_id": {
+      "pattern": "^B2-[0-9A-F]{12}$",
+      "title": "Blind Id",
+      "type": "string"
+    },
+    "domain_tags": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Domain Tags",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/CollectionProvenance"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/EvidenceDocument"
+      },
+      "minItems": 1,
+      "title": "Documents",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "blind_id",
+    "domain_tags",
+    "provenance",
+    "documents"
+  ],
+  "title": "EvaluationCase",
+  "type": "object"
+}

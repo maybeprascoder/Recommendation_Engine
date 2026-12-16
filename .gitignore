@@ -1,4 +1,7 @@
 .venv/
+.venv-stage6/
+.venv-stage6-gpu/
+.python-stage6/
 __pycache__/
 .mypy_cache/
 .pytest_cache/
@@ -13,3 +16,57 @@ dist/
 *.py[cod]
 *.egg-info/
 data/reviews/
+
+# Local credentials and environments (sanitized templates may be versioned).
+.venv*/
+venv/
+env/
+.envrc
+!.env.example
+!.env.template
+*.pem
+*.key
+credentials.json
+service-account*.json
+secrets/
+.aws/
+.hypothesis/
+
+# Model downloads, checkpoints, adapters, and generated training runs.
+models/
+checkpoints/
+**/checkpoint-*/
+**/adapter/
+runs/
+wandb/
+*.safetensors
+*.gguf
+*.ggml
+*.pt
+*.pth
+*.ckpt
+*.onnx
+pytorch_model*.bin
+adapter_model*.bin
+qa/experimental_training_v1/stage6_cloud_bundle.zip
+
+# Real student records and confidential review submissions stay local.
+data/profiles/*
+!data/profiles/.gitkeep
+data/private/
+qa/private/
+qa/reviewer_submissions/
+qa/reviewer_identities/
+qa/stage6_review_batch_v1/**/selection.json
+qa/stage6_review_batch_v1/selection.json
+
+# Reviewer-attributed files withheld from this public integration by request.
+# The canonical dataset is already tracked: keep its local update unstaged.
+qa/STAGE5_DEVELOPMENT_SET_REPORT.md
+qa/apply_stage5_approved.py
+qa/frozen_evaluation_v1/manifest.json
+qa/human_review_cases.jsonl
+qa/human_review_stage5_forms.jsonl
+qa/training_dataset_v1/manifest.json
+qa/training_dataset_v1/provenance.jsonl
+tests/test_stage5_human_review.py

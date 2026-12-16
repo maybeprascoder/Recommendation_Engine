@@ -1,0 +1,23 @@
+{
+  "dataset_path": "qa\\human_review_cases.jsonl",
+  "domains": {
+    "civil": 52,
+    "computer_science": 52,
+    "cybersecurity": 52,
+    "electrical_embedded": 50,
+    "interdisciplinary": 48,
+    "machine_learning": 52,
+    "mechanical": 50,
+    "research": 50,
+    "semantic_traps": 48,
+    "teaching": 46
+  },
+  "fixture_path": "tests\\fixtures\\understanding\\synthetic_provisional_v1.json",
+  "imported_records": 400,
+  "model_predictions_available": 5,
+  "source": "C:\\Users\\praso\\Downloads\\unihive_400_provisional_cases.jsonl",
+  "status": "already_imported_refreshed",
+  "synthetic_final_labels": 0,
+  "synthetic_pending": 400,
+  "total_records": 500
+}

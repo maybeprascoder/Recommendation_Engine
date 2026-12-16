@@ -1,0 +1,18 @@
+{
+  "schema_version": "stage6-rubric-approval-v1",
+  "status": "approved_by_requesting_user",
+  "scope": "Stage 6 human annotation and ten-case calibration pilot",
+  "approver_attribution": "requesting user in the active Codex chat; personal identity not asserted",
+  "approval_evidence": "User explicitly approved rubric decisions 1-8 and the existing qualitative-v1 rubric and Stage 6 annotation procedures, with the clarification that splitting claims must never cause duplicate competency credit from the same evidence.",
+  "recorded_at_utc": "2026-11-06T21:48:59Z",
+  "rubric_version": "qualitative-v1",
+  "rubric_sha256": "476f5d0d1d967ceb82295003769e7cc762177845c3d5fb9681a294e07107d6de",
+  "annotation_protocol_version": "stage6-calibration-v1",
+  "annotation_protocol_path": "qa/stage6_review_batch_v1/ANNOTATION_PROTOCOL_v1.md",
+  "annotation_protocol_sha256": "7d12d3bcf055990cd3b23e577e8602d74817da376aa0b9dbc51a9b9fbab135f3",
+  "approved_decision_numbers": [1, 2, 3, 4, 5, 6, 7, 8],
+  "required_clarification": "Splitting claims must never cause duplicate competency credit from the same evidence.",
+  "reviewer_submissions_or_signatures": "none",
+  "human_final_labels_created": 0,
+  "evaluation_v2_approval": false
+}

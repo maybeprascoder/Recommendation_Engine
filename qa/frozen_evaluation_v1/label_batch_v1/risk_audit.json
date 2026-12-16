@@ -1,0 +1,184 @@
+{
+  "schema_version": "evaluation-source-risk-audit-v1",
+  "frozen_manifest_sha256": "3b0ce7fd83bd85955bc88b2ececae84d2ac944fcdb9a26a6bbf9da7e52bc64f8",
+  "evaluation_cases_screened": 80,
+  "development_cases_screened": 112,
+  "cross_split_declared_lineages": [],
+  "normalized_exact_source_pairs": [],
+  "within_evaluation_normalized_exact_pairs": [],
+  "cross_evaluation_lineage_surface_pairs_threshold": 0.6,
+  "cross_evaluation_lineage_surface_pairs": [
+    {
+      "evaluation_id_a": "hr-synthetic-v1-interdisciplinary-agriculture-sensors-03",
+      "evaluation_id_b": "hr-synthetic-v1-research-preprint-code-03",
+      "normalized_character_similarity": 0.712
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-interdisciplinary-community-routing-04",
+      "evaluation_id_b": "hr-synthetic-v1-semantic_traps-self-report-verification-04",
+      "normalized_character_similarity": 0.654
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-interdisciplinary-community-routing-03",
+      "evaluation_id_b": "hr-synthetic-v1-machine_learning-dataset-script-03",
+      "normalized_character_similarity": 0.632
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-interdisciplinary-agriculture-sensors-03",
+      "evaluation_id_b": "hr-synthetic-v1-semantic_traps-self-report-verification-03",
+      "normalized_character_similarity": 0.629
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-computer_science-sql-reconciliation-03",
+      "evaluation_id_b": "hr-synthetic-v1-interdisciplinary-community-routing-03",
+      "normalized_character_similarity": 0.615
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-research-reproducibility-code-03",
+      "evaluation_id_b": "hr-synthetic-v1-semantic_traps-self-report-verification-03",
+      "normalized_character_similarity": 0.61
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-computer_science-sql-reconciliation-03",
+      "evaluation_id_b": "hr-synthetic-v1-research-preprint-code-03",
+      "normalized_character_similarity": 0.609
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-machine_learning-dataset-script-04",
+      "evaluation_id_b": "hr-synthetic-v1-research-reproducibility-code-04",
+      "normalized_character_similarity": 0.607
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-interdisciplinary-agriculture-sensors-03",
+      "evaluation_id_b": "hr-synthetic-v1-machine_learning-dataset-script-03",
+      "normalized_character_similarity": 0.605
+    },
+    {
+      "evaluation_id_a": "hr-synthetic-v1-computer_science-sql-reconciliation-03",
+      "evaluation_id_b": "hr-synthetic-v1-machine_learning-dataset-script-03",
+      "normalized_character_similarity": 0.602
+    }
+  ],
+  "close_source_pairs_threshold": 0.4,
+  "close_source_pairs": [
+    {
+      "evaluation_id": "hr-synthetic-v1-semantic_traps-uncited-prestige-03",
+      "development_id": "hr-synthetic-v1-research-peer-review-02",
+      "word_tfidf_cosine": 0.596
+    },
+    {
+      "evaluation_id": "hr-synthetic-v1-cybersecurity-threat-model-01",
+      "development_id": "hr-stage4b-trap-third-party",
+      "word_tfidf_cosine": 0.574
+    },
+    {
+      "evaluation_id": "hr-synthetic-v1-mechanical-mesh-convergence-02",
+      "development_id": "hr-stage4b-mech-mesh-validation",
+      "word_tfidf_cosine": 0.491
+    },
+    {
+      "evaluation_id": "hr-synthetic-v1-electrical_embedded-fpga-logic-01",
+      "development_id": "hr-stage4b-ee-verilog-bare",
+      "word_tfidf_cosine": 0.487
+    },
+    {
+      "evaluation_id": "hr-synthetic-v1-mechanical-mesh-convergence-03",
+      "development_id": "hr-stage4b-mech-mesh-validation",
+      "word_tfidf_cosine": 0.464
+    },
+    {
+      "evaluation_id": "hr-synthetic-v1-semantic_traps-uncited-prestige-02",
+      "development_id": "hr-synthetic-v1-research-peer-review-01",
+      "word_tfidf_cosine": 0.422
+    },
+    {
+      "evaluation_id": "hr-synthetic-v1-mechanical-mesh-convergence-04",
+      "development_id": "hr-stage4b-mech-mesh-validation",
+      "word_tfidf_cosine": 0.405
+    }
+  ],
+  "shared_four_step_template_case_ids": [
+    "hr-synthetic-v1-civil-construction-sequence-01",
+    "hr-synthetic-v1-civil-construction-sequence-02",
+    "hr-synthetic-v1-civil-construction-sequence-03",
+    "hr-synthetic-v1-civil-construction-sequence-04",
+    "hr-synthetic-v1-civil-traffic-counts-01",
+    "hr-synthetic-v1-civil-traffic-counts-02",
+    "hr-synthetic-v1-civil-traffic-counts-03",
+    "hr-synthetic-v1-civil-traffic-counts-04",
+    "hr-synthetic-v1-computer_science-frontend-form-01",
+    "hr-synthetic-v1-computer_science-frontend-form-02",
+    "hr-synthetic-v1-computer_science-frontend-form-03",
+    "hr-synthetic-v1-computer_science-frontend-form-04",
+    "hr-synthetic-v1-computer_science-sql-reconciliation-01",
+    "hr-synthetic-v1-computer_science-sql-reconciliation-02",
+    "hr-synthetic-v1-computer_science-sql-reconciliation-03",
+    "hr-synthetic-v1-computer_science-sql-reconciliation-04",
+    "hr-synthetic-v1-cybersecurity-secret-scanner-01",
+    "hr-synthetic-v1-cybersecurity-secret-scanner-02",
+    "hr-synthetic-v1-cybersecurity-secret-scanner-03",
+    "hr-synthetic-v1-cybersecurity-secret-scanner-04",
+    "hr-synthetic-v1-cybersecurity-threat-model-01",
+    "hr-synthetic-v1-cybersecurity-threat-model-02",
+    "hr-synthetic-v1-cybersecurity-threat-model-03",
+    "hr-synthetic-v1-cybersecurity-threat-model-04",
+    "hr-synthetic-v1-electrical_embedded-fpga-logic-01",
+    "hr-synthetic-v1-electrical_embedded-fpga-logic-02",
+    "hr-synthetic-v1-electrical_embedded-fpga-logic-03",
+    "hr-synthetic-v1-electrical_embedded-fpga-logic-04",
+    "hr-synthetic-v1-electrical_embedded-oscilloscope-debug-01",
+    "hr-synthetic-v1-electrical_embedded-oscilloscope-debug-02",
+    "hr-synthetic-v1-electrical_embedded-oscilloscope-debug-03",
+    "hr-synthetic-v1-electrical_embedded-oscilloscope-debug-04",
+    "hr-synthetic-v1-interdisciplinary-agriculture-sensors-01",
+    "hr-synthetic-v1-interdisciplinary-agriculture-sensors-02",
+    "hr-synthetic-v1-interdisciplinary-agriculture-sensors-03",
+    "hr-synthetic-v1-interdisciplinary-agriculture-sensors-04",
+    "hr-synthetic-v1-interdisciplinary-community-routing-01",
+    "hr-synthetic-v1-interdisciplinary-community-routing-02",
+    "hr-synthetic-v1-interdisciplinary-community-routing-03",
+    "hr-synthetic-v1-interdisciplinary-community-routing-04",
+    "hr-synthetic-v1-machine_learning-calibration-01",
+    "hr-synthetic-v1-machine_learning-calibration-02",
+    "hr-synthetic-v1-machine_learning-calibration-03",
+    "hr-synthetic-v1-machine_learning-calibration-04",
+    "hr-synthetic-v1-machine_learning-dataset-script-01",
+    "hr-synthetic-v1-machine_learning-dataset-script-02",
+    "hr-synthetic-v1-machine_learning-dataset-script-03",
+    "hr-synthetic-v1-machine_learning-dataset-script-04",
+    "hr-synthetic-v1-mechanical-mesh-convergence-01",
+    "hr-synthetic-v1-mechanical-mesh-convergence-02",
+    "hr-synthetic-v1-mechanical-mesh-convergence-03",
+    "hr-synthetic-v1-mechanical-mesh-convergence-04",
+    "hr-synthetic-v1-mechanical-vibration-study-01",
+    "hr-synthetic-v1-mechanical-vibration-study-02",
+    "hr-synthetic-v1-mechanical-vibration-study-03",
+    "hr-synthetic-v1-mechanical-vibration-study-04",
+    "hr-synthetic-v1-research-preprint-code-01",
+    "hr-synthetic-v1-research-preprint-code-02",
+    "hr-synthetic-v1-research-preprint-code-03",
+    "hr-synthetic-v1-research-preprint-code-04",
+    "hr-synthetic-v1-research-reproducibility-code-01",
+    "hr-synthetic-v1-research-reproducibility-code-02",
+    "hr-synthetic-v1-research-reproducibility-code-03",
+    "hr-synthetic-v1-research-reproducibility-code-04",
+    "hr-synthetic-v1-semantic_traps-self-report-verification-01",
+    "hr-synthetic-v1-semantic_traps-self-report-verification-02",
+    "hr-synthetic-v1-semantic_traps-self-report-verification-03",
+    "hr-synthetic-v1-semantic_traps-self-report-verification-04",
+    "hr-synthetic-v1-semantic_traps-uncited-prestige-01",
+    "hr-synthetic-v1-semantic_traps-uncited-prestige-02",
+    "hr-synthetic-v1-semantic_traps-uncited-prestige-03",
+    "hr-synthetic-v1-semantic_traps-uncited-prestige-04",
+    "hr-synthetic-v1-teaching-attendance-reminders-01",
+    "hr-synthetic-v1-teaching-attendance-reminders-02",
+    "hr-synthetic-v1-teaching-attendance-reminders-03",
+    "hr-synthetic-v1-teaching-attendance-reminders-04",
+    "hr-synthetic-v1-teaching-lab-demonstration-01",
+    "hr-synthetic-v1-teaching-lab-demonstration-02",
+    "hr-synthetic-v1-teaching-lab-demonstration-03",
+    "hr-synthetic-v1-teaching-lab-demonstration-04"
+  ],
+  "template_note": "All 80 evaluation cases occupy synthetic 01-04 progression slots; 12 development-exposed synthetic cases in three lineages use the same title/task/comparison/counterexample scaffold. This is template-level dependence, not evidence of exact source copying.",
+  "scope_limit": "Lexical screening and manual source review cannot prove absence of paraphrased duplicates or unrecorded external exposure."
+}

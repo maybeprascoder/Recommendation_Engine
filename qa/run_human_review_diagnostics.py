@@ -327,6 +327,11 @@ def select_records(
     manifest_ids: list[str],
     selection: Literal["manifest", "remaining", "all"],
 ) -> list[HumanReviewRecord]:
+    reserved_ids = {r.review_id for r in records
+                    if r.leakage_control.split in {"test", "validation"}}
+    if reserved_ids.intersection(manifest_ids):
+        raise ValueError("Diagnostic manifest includes reserved evaluation cases")
+    records = [r for r in records if r.review_id not in reserved_ids]
     by_id = {record.review_id: record for record in records}
     manifest = [by_id[review_id] for review_id in manifest_ids]
     remaining = [record for record in records if record.review_id not in manifest_ids]
@@ -386,6 +391,9 @@ def main() -> int:
     if args.limit is not None:
         selected = selected[: args.limit]
 
+    from qa.frozen_evaluation import reject_reserved_sources
+
+    reject_reserved_sources([record.source.text for record in selected])
     provider = CompatibleChatClient.from_environment()
     if provider.provider != "ollama-local" or provider.model != EXPECTED_MODEL:
         raise ProviderError(

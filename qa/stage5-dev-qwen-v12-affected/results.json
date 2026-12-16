@@ -1,0 +1,58 @@
+[
+  {
+    "review_id": "hr-stage4b-ml-feature-design",
+    "review_domain": "machine_learning",
+    "lineage_group": "ml_pipeline_progression",
+    "source_sha256": "5225b9c3e6ad5b43345d8e982f399f9d8d5a7b367e2ecd1bf0c600e30200f196",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 75.2,
+    "difference_fields": [
+      "contexts",
+      "demonstrated_methods",
+      "competency_suggestions",
+      "judgments",
+      "questions"
+    ],
+    "case_artifact": "hr-stage4b-ml-feature-design.json"
+  },
+  {
+    "review_id": "hr-stage4b-inter-clinical-workflow",
+    "review_domain": "interdisciplinary",
+    "lineage_group": "unmapped_and_ambiguous_work",
+    "source_sha256": "1d99dcce5e8e899377d6eb5f1e0591bc25526035b540b4d47a72d3381cca99cb",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 73.67,
+    "difference_fields": [
+      "claims",
+      "contexts",
+      "demonstrated_methods",
+      "competency_suggestions",
+      "judgments",
+      "unassessed"
+    ],
+    "case_artifact": "hr-stage4b-inter-clinical-workflow.json"
+  },
+  {
+    "review_id": "hr-stage4b-research-peer-reviewed-explicit",
+    "review_domain": "research",
+    "lineage_group": "publication_claim_progression",
+    "source_sha256": "bc24fbcc2f27f682b41af8246b175f560900ac94428983b102247d6bfc86b827",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 135.16,
+    "difference_fields": [
+      "claims",
+      "contexts",
+      "demonstrated_methods",
+      "competency_suggestions",
+      "judgments",
+      "questions"
+    ],
+    "case_artifact": "hr-stage4b-research-peer-reviewed-explicit.json"
+  }
+]

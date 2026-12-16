@@ -29,29 +29,52 @@ def nested_keys(value):
             yield from nested_keys(item)
 
 
-def test_provisional_dataset_is_ready_but_has_no_gold_labels():
+def test_dataset_tracks_approved_human_labels_without_promoting_other_records():
     records = load_dataset(DATASET_PATH)
-    assert len(records) == 100
+    assert len(records) == 500
     assert {
         domain: sum(record.review_domain == domain for record in records)
         for domain in {record.review_domain for record in records}
     } == {
-        "computer_science": 12,
-        "machine_learning": 12,
-        "cybersecurity": 12,
-        "civil": 12,
-        "mechanical": 10,
-        "electrical_embedded": 10,
-        "research": 10,
-        "teaching": 6,
-        "interdisciplinary": 8,
-        "semantic_traps": 8,
+        "computer_science": 52,
+        "machine_learning": 52,
+        "cybersecurity": 52,
+        "civil": 52,
+        "mechanical": 50,
+        "electrical_embedded": 50,
+        "research": 50,
+        "teaching": 46,
+        "interdisciplinary": 48,
+        "semantic_traps": 48,
     }
     assert sum(record.model_prediction.status == "available" for record in records) == 5
-    assert all(record.human_review.status == "pending" for record in records)
-    assert all(record.human_review.final_label is None for record in records)
-    assert all(record.leakage_control.split == "unassigned" for record in records)
-    assert all(record.human_review.uncertain_fields for record in records)
+    assert sum(record.human_review.status == "adjudicated" for record in records) == 29
+    assert sum(record.human_review.status == "pending" for record in records) == 471
+    assert all(
+        record.human_review.final_label is not None
+        for record in records
+        if record.human_review.status == "adjudicated"
+    )
+    assert all(
+        record.human_review.final_label is None
+        for record in records
+        if record.human_review.status == "pending"
+    )
+    assert all(
+        record.human_review.status == "pending"
+        for record in records
+        if record.review_id.startswith("hr-synthetic-v1-")
+    )
+    assert sum(record.leakage_control.split == "test" for record in records) == 80
+    assert sum(
+        record.leakage_control.split == "unassigned" for record in records
+    ) == 420
+    assert all(
+        record.human_review.uncertain_fields
+        for record in records
+        if not record.review_id.startswith("hr-synthetic-v1-")
+        and record.human_review.status == "pending"
+    )
 
 
 def test_seed_builder_never_promotes_a_reference_or_prediction_to_gold():

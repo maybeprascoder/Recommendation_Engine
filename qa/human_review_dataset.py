@@ -9,9 +9,10 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import datetime
+from functools import cache
 from hashlib import sha256
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field, JsonValue, model_validator
 
@@ -290,11 +291,21 @@ def repository_path(relative: str) -> Path:
     return path
 
 
-def load_fixture_case(relative: str, case_id: str) -> tuple[GoldenCase, str, str]:
+@cache
+def _load_fixture(relative: str) -> tuple[GoldenSuite, dict[str, Any], str]:
     path = repository_path(relative)
     raw = path.read_bytes()
     payload = json.loads(raw)
     suite = GoldenSuite.model_validate(payload)
+    return suite, payload, digest_bytes(raw)
+
+
+def clear_fixture_cache() -> None:
+    _load_fixture.cache_clear()
+
+
+def load_fixture_case(relative: str, case_id: str) -> tuple[GoldenCase, str, str]:
+    suite, payload, fixture_digest = _load_fixture(relative)
     matches = [
         case for case in [*suite.cases, *suite.probes] if case.id == case_id
     ]
@@ -307,7 +318,7 @@ def load_fixture_case(relative: str, case_id: str) -> tuple[GoldenCase, str, str
     ]
     if len(raw_matches) != 1:
         raise ValueError(f"Raw fixture case reference is not unique: {case_id}")
-    return matches[0], digest_bytes(raw), canonical_digest(raw_matches[0])
+    return matches[0], fixture_digest, canonical_digest(raw_matches[0])
 
 
 def validate_label(
@@ -532,6 +543,9 @@ def load_dataset(path: Path = DATASET_PATH) -> list[HumanReviewRecord]:
     ids = [record.review_id for record in records]
     if not records or len(ids) != len(set(ids)):
         raise ValueError("Review IDs must be nonempty and unique")
+    fingerprints = [record.leakage_control.source_fingerprint for record in records]
+    if len(fingerprints) != len(set(fingerprints)):
+        raise ValueError("Duplicate source fingerprint in canonical dataset")
     taxonomy = load_taxonomy()
     for record in records:
         validate_record(record, taxonomy)
@@ -544,6 +558,11 @@ def load_dataset(path: Path = DATASET_PATH) -> list[HumanReviewRecord]:
             )
         if any(len(splits - {"unassigned"}) > 1 for splits in splits_by_group.values()):
             raise ValueError(f"Leakage group crosses assigned splits: {grouping}")
+    if path.resolve() == DATASET_PATH.resolve():
+        from qa.frozen_evaluation import OUTPUT, load_frozen, validate_manifest
+
+        if OUTPUT.exists():
+            validate_manifest(load_frozen(), records)
     return records
 
 
@@ -565,6 +584,8 @@ def main() -> None:
     )
     args = parser.parse_args()
     if args.write_seed:
+        if (ROOT / "qa/frozen_evaluation_v1").exists():
+            raise ValueError("Cannot replace a frozen evaluation dataset with seeds")
         DATASET_PATH.write_text(seed_jsonl(), "utf-8")
     records = load_dataset()
     print(

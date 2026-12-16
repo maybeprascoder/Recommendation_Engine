@@ -1,0 +1,412 @@
+{
+  "run_id": "qwen35-9b-stage5-dev-v12-affected-20260930",
+  "review_id": "hr-stage4b-inter-clinical-workflow",
+  "review_domain": "interdisciplinary",
+  "lineage_group": "unmapped_and_ambiguous_work",
+  "source_sha256": "1d99dcce5e8e899377d6eb5f1e0591bc25526035b540b4d47a72d3381cca99cb",
+  "provider": "ollama-local",
+  "model": "qwen3.5:9b",
+  "prompt_version": "understanding-v12+support-review-v12",
+  "status": "completed",
+  "failure_stage": null,
+  "error": null,
+  "seconds": 73.67,
+  "raw_calls": [
+    {
+      "name": "student_understanding",
+      "prompt_version": "understanding-v12",
+      "status": "completed",
+      "seconds": 47.89,
+      "instructions_sha256": "ba054e9e883f9475656c7f91239e6e8001ec41ae631809c78baa1b630b6c72e4",
+      "payload_sha256": "060601f692c413c7570205c971308b864950eeae60b0b8f9d797bb06e70acc9c",
+      "schema_sha256": "562271e4b662bcaf01ddf1f454ab5e162bcb24b39176187f62a0102c58fba998",
+      "response_id": "2026-10-01T05:30:56.9786646Z",
+      "model": "qwen3.5:9b",
+      "text": "{\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"category\": \"activity\",\n      \"statement\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\",\n      \"attribution\": \"student\",\n      \"presence\": \"reported_present\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\"\n        }\n      ],\n      \"duplicate_of\": null\n    }\n  ],\n  \"academics\": [],\n  \"judgments\": [\n    {\n      \"id\": \"j1\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"ownership\",\n      \"label\": \"shared\",\n      \"rationale\": \"The student explicitly describes individual actions ('I mapped', 'I interviewed', 'I proposed') within a collaborative context (clinic workflow, five coordinators). While the student owned specific tasks, the overall deliverable (revised handoff checklist for a clinic) implies shared responsibility rather than sole ownership or leadership of the entire system.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j2\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"depth\",\n      \"label\": \"designed\",\n      \"rationale\": \"The student did not merely use a tool but actively 'mapped' a workflow (designing a representation), 'interviewed' stakeholders to gather qualitative data, and 'proposed' a revised checklist. This indicates making design choices and adapting methods to the specific constraints of the clinic's referral process.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j3\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"evaluation\",\n      \"label\": \"unknown\",\n      \"rationale\": \"The text states the proposal was made, but does not describe how the new checklist was evaluated (e.g., tested with users, compared against the old one for error rates, or reviewed by a committee).\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j4\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"impact\",\n      \"label\": \"unknown\",\n      \"rationale\": \"The text mentions the proposal of a revised checklist but does not state whether it was adopted, used, or resulted in any specific outcome (e.g., reduced errors, faster handoffs).\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\"\n        }\n      ]\n    }\n  ],\n  \"competencies\": [\n    {\n      \"id\": \"s1\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": null,\n      \"observed_skill\": \"workflow_design_and_optimization\",\n      \"rationale\": \"The student mapped a workflow and proposed a revised checklist. This demonstrates the ability to design processes and checklists. No specific taxonomy node fits this exact administrative/process engineering skill, so it is recorded as an observed skill with null competency_id.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": null,\n      \"observed_skill\": \"qualitative_data_collection\",\n      \"rationale\": \"The student 'interviewed five coordinators' to understand the workflow. This is a qualitative research method (data collection via interviews). No specific taxonomy node for general qualitative data collection exists in the allowed list, so it is recorded as an observed skill with null competency_id.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": null,\n      \"observed_skill\": \"process_improvement_proposal\",\n      \"rationale\": \"The student 'proposed a revised handoff checklist'. This demonstrates the ability to identify areas for improvement and formulate solutions. No specific taxonomy node fits this general problem-solving skill, so it is recorded as an observed skill with null competency_id.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.\"\n        }\n      ]\n    }\n  ],\n  \"contexts\": [],\n  \"questions\": [],\n  \"unassessed\": [\n    \"The adoption or implementation status of the proposed revised handoff checklist is not described.\",\n    \"The specific evaluation methods used to validate the new workflow or checklist are not described.\"\n  ]\n}",
+      "error": null
+    },
+    {
+      "name": "support_review",
+      "prompt_version": "support-review-v12",
+      "status": "completed",
+      "seconds": 25.77,
+      "instructions_sha256": "eb25efd593622a8fcd8bb02bd4fde4521ddb562a21f61361007028b64a13bc7e",
+      "payload_sha256": "4719e3a8d0dff36b19c5178ca38005997d4138fff18d7a88b33cc5629fc6e177",
+      "schema_sha256": "347a5fbc27fa5dac8363169edc0d34b215c7128b918cc870925046f81dd2e72d",
+      "response_id": "2026-10-01T05:31:22.7546484Z",
+      "model": "qwen3.5:9b",
+      "text": "{\"checks\":[{\"target_id\":\"c1\",\"verdict\":\"supported\",\"explanation\":\"The claim accurately reflects the source text which explicitly states: 'I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.' The attribution to 'student' is appropriate as the text uses first-person singular pronouns ('I').\"}, {\"target_id\":\"j1\",\"verdict\":\"supported\",\"explanation\":\"The judgment correctly identifies 'shared' ownership. The source describes individual actions ('I mapped', 'I interviewed') within a specific organizational context ('clinic's referral workflow', 'five coordinators'). The rationale appropriately notes that while the student owned specific tasks, the deliverable (a clinic-wide checklist) implies shared responsibility rather than sole ownership of the entire system or leadership, aligning with the rubric's definition for 'shared'.\"},{\"target_id\":\"j2\",\"verdict\":\"supported\",\"explanation\":\"The judgment correctly assigns 'designed' depth. The actions 'mapped', 'interviewed', and 'proposed' involve making design choices (creating a representation, gathering qualitative data, formulating solutions) rather than just using tools. This matches the rubric's definition for 'designed' which requires making and explaining design choices or adapting methods to constraints.\"},{\"target_id\":\"j3\",\"verdict\":\"supported\",\"explanation\":\"The judgment correctly assigns 'unknown' evaluation. The source text mentions proposing a checklist but contains no description of how that proposal was evaluated (e.g., testing, comparison, review). This aligns with the rubric's definition for 'unknown' where no evaluation method is stated.\"},{\"target_id\":\"j4\",\"verdict\":\"supported\",\"explanation\":\"The judgment correctly assigns 'unknown' impact. The source text mentions a proposal but does not state whether it was adopted, used, or resulted in specific outcomes (e.g., reduced errors). This aligns with the rubric's definition for 'unknown' where no result is stated.\"},{\"target_id\":\"s1\",\"verdict\":\"supported\",\"explanation\":\"The competency suggestion is supported. The source describes mapping a workflow and proposing a checklist, which constitutes designing processes. Since no specific taxonomy node exists for this administrative skill, recording it as an observed skill with null competency_id is appropriate per the instruction that 'A supported skill with null competency_id is legitimate missing taxonomy coverage'. The rationale correctly identifies the skill without inventing a category.\"},{\"target_id\":\"s2\",\"verdict\":\"supported\",\"explanation\":\"The competency suggestion is supported. The source explicitly states the student 'interviewed five coordinators', which is a qualitative data collection method. Recording this as an observed skill with null competency_id is appropriate because no specific taxonomy node for general qualitative data collection exists in the allowed list, and the instruction allows for null-ID skills when the catalog lacks a suitable node.\"},{\"target_id\":\"s3\",\"verdict\":\"supported\",\"explanation\":\"The competency suggestion is supported. The source states the student 'proposed a revised handoff checklist', demonstrating problem-solving and process improvement. Recording this as an observed skill with null competency_id is appropriate because no specific taxonomy node fits this general skill, and the instruction permits null-ID for missing taxonomy coverage.\"}],\"duplicate_groups\":[]}",
+      "error": null
+    }
+  ],
+  "model_output": {
+    "response_version": "understanding-v3",
+    "requires_confirmation": true,
+    "scoring_enabled": false,
+    "documents": [
+      {
+        "id": "source",
+        "text": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist."
+      }
+    ],
+    "draft": {
+      "claims": [
+        {
+          "id": "c1",
+          "category": "activity",
+          "statement": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.",
+          "attribution": "student",
+          "presence": "reported_present",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist."
+            }
+          ],
+          "duplicate_of": null
+        }
+      ],
+      "academics": [],
+      "judgments": [
+        {
+          "id": "j1",
+          "claim_id": "c1",
+          "dimension": "ownership",
+          "label": "unknown",
+          "rationale": "A personal action in an organizational setting does not by itself establish collaborative ownership.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist."
+            }
+          ]
+        },
+        {
+          "id": "j2",
+          "claim_id": "c1",
+          "dimension": "depth",
+          "label": "designed",
+          "rationale": "The source explicitly describes designing an instrument or proposing a revised workflow artifact.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist."
+            }
+          ]
+        },
+        {
+          "id": "j3",
+          "claim_id": "c1",
+          "dimension": "evaluation",
+          "label": "unknown",
+          "rationale": "The text states the proposal was made, but does not describe how the new checklist was evaluated (e.g., tested with users, compared against the old one for error rates, or reviewed by a committee).",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist."
+            }
+          ]
+        },
+        {
+          "id": "j4",
+          "claim_id": "c1",
+          "dimension": "impact",
+          "label": "unknown",
+          "rationale": "The text mentions the proposal of a revised checklist but does not state whether it was adopted, used, or resulted in any specific outcome (e.g., reduced errors, faster handoffs).",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist."
+            }
+          ]
+        }
+      ],
+      "competencies": [
+        {
+          "id": "s1",
+          "claim_id": "c1",
+          "competency_id": null,
+          "observed_skill": "Mapped a workflow and proposed a revised checklist",
+          "rationale": "The source explicitly describes workflow mapping and a proposed checklist; no catalog node is suitable.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist."
+            }
+          ]
+        }
+      ],
+      "contexts": [],
+      "questions": [],
+      "unassessed": [
+        "The adoption or implementation status of the proposed revised handoff checklist is not described.",
+        "The specific evaluation methods used to validate the new workflow or checklist are not described."
+      ]
+    },
+    "support_review": {
+      "checks": [
+        {
+          "target_id": "c1",
+          "verdict": "supported",
+          "explanation": "The claim accurately reflects the source text which explicitly states: 'I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.' The attribution to 'student' is appropriate as the text uses first-person singular pronouns ('I')."
+        },
+        {
+          "target_id": "j1",
+          "verdict": "supported",
+          "explanation": "The judgment correctly identifies 'shared' ownership. The source describes individual actions ('I mapped', 'I interviewed') within a specific organizational context ('clinic's referral workflow', 'five coordinators'). The rationale appropriately notes that while the student owned specific tasks, the deliverable (a clinic-wide checklist) implies shared responsibility rather than sole ownership of the entire system or leadership, aligning with the rubric's definition for 'shared'."
+        },
+        {
+          "target_id": "j2",
+          "verdict": "supported",
+          "explanation": "The judgment correctly assigns 'designed' depth. The actions 'mapped', 'interviewed', and 'proposed' involve making design choices (creating a representation, gathering qualitative data, formulating solutions) rather than just using tools. This matches the rubric's definition for 'designed' which requires making and explaining design choices or adapting methods to constraints."
+        },
+        {
+          "target_id": "j3",
+          "verdict": "supported",
+          "explanation": "The judgment correctly assigns 'unknown' evaluation. The source text mentions proposing a checklist but contains no description of how that proposal was evaluated (e.g., testing, comparison, review). This aligns with the rubric's definition for 'unknown' where no evaluation method is stated."
+        },
+        {
+          "target_id": "j4",
+          "verdict": "supported",
+          "explanation": "The judgment correctly assigns 'unknown' impact. The source text mentions a proposal but does not state whether it was adopted, used, or resulted in specific outcomes (e.g., reduced errors). This aligns with the rubric's definition for 'unknown' where no result is stated."
+        },
+        {
+          "target_id": "s1",
+          "verdict": "supported",
+          "explanation": "The competency suggestion is supported. The source describes mapping a workflow and proposing a checklist, which constitutes designing processes. Since no specific taxonomy node exists for this administrative skill, recording it as an observed skill with null competency_id is appropriate per the instruction that 'A supported skill with null competency_id is legitimate missing taxonomy coverage'. The rationale correctly identifies the skill without inventing a category."
+        }
+      ],
+      "duplicate_groups": []
+    },
+    "supported_claim_ids": [
+      "c1"
+    ],
+    "supported_judgment_ids": [
+      "j2"
+    ],
+    "supported_competency_ids": [
+      "s1"
+    ],
+    "supported_context_ids": [],
+    "questions": [],
+    "limitations": [
+      "Provisional qualitative rubric; the LLM supplies no numeric scores.",
+      "Model support review is not independent verification of achievements.",
+      "Institutions and venues have not been researched in this stage.",
+      "Student confirmation is required before configured mappings apply."
+    ],
+    "audit": {
+      "provider": "ollama-local",
+      "model": "qwen3.5:9b",
+      "completion_models": [
+        "qwen3.5:9b",
+        "qwen3.5:9b"
+      ],
+      "response_ids": [
+        "2026-10-01T05:30:56.9786646Z",
+        "2026-10-01T05:31:22.7546484Z"
+      ],
+      "prompt_version": "understanding-v12+support-review-v12",
+      "prompt_sha256": "90dbf3f47f93c8e48a13736f0f165199b9ee7eb4d445fe96624058fbf9ebdb65",
+      "rubric_sha256": "57a32b95524c73e1b50257232cc40000132f839e66662608ddf72e4ece1a0c40",
+      "rubric_snapshot": {
+        "version": "qualitative-v1",
+        "provisional": true,
+        "validated_by": null,
+        "source": null,
+        "dimensions": [
+          {
+            "id": "ownership",
+            "description": "Individual contribution explicitly described in the evidence.",
+            "labels": {
+              "unknown": "Individual responsibility is not established.",
+              "assisted": "Explicitly supported another contributor or followed guided work.",
+              "shared": "Explicit individual contribution within collaborative work.",
+              "led": "Explicitly directed the work or independently owned the deliverable; a title or possessive like my thesis alone is insufficient."
+            }
+          },
+          {
+            "id": "depth",
+            "description": "Nature of the work demonstrated by the description, not prestige.",
+            "labels": {
+              "unknown": "A title, skill list, or credential alone does not describe the work.",
+              "applied": "Used established methods to implement or complete a described task.",
+              "designed": "Made and explained design choices or adapted methods to constraints.",
+              "investigated": "Investigated a question through an explicit method and analysis."
+            }
+          },
+          {
+            "id": "evaluation",
+            "description": "How the work was evaluated; no implied ordering across disciplines.",
+            "labels": {
+              "unknown": "No evaluation method is stated.",
+              "described": "A concrete test, review, or assessment method is stated.",
+              "compared": "Evaluation includes explicit baselines, alternatives, or controls.",
+              "externally_reviewed": "External assessment is explicitly stated; this remains a claim until verified."
+            }
+          },
+          {
+            "id": "impact",
+            "description": "Evidence describing results, separate from their independent verification.",
+            "labels": {
+              "unknown": "No result is stated.",
+              "reported": "A concrete outcome is reported without a measurement method.",
+              "measured": "An outcome and measurement method or comparison are stated.",
+              "adopted": "Actual use or adoption by identified users or an organization is stated."
+            }
+          }
+        ],
+        "category_guidance": {
+          "project": "Distinguish guided replication from individual design. Tool names do not establish depth. Preserve team contribution and ask about missing evaluation.",
+          "work": "Assess described responsibilities and contributions. Employer reputation and job title do not establish ownership. Do not sum overlapping durations.",
+          "research": "Unpublished research can demonstrate investigation. Evaluate methods and contribution independently of publication status; do not invent publications.",
+          "publication": "Separate paper content, authorship, and review status. Do not rank unfamiliar venues or assume arXiv entails peer review. Request metadata verification later.",
+          "coursework": "Preserve course and grade context. Enrollment alone does not establish mastery or independent implementation.",
+          "education": "Preserve every degree and original grade scale separately. No prestige adjustment or invented grade conversion. Do not infer completion from attendance dates.",
+          "activity": "Assess individual contribution in community, creative, leadership, and school activities without requiring technical work or publications.",
+          "other": "Preserve unfamiliar evidence and uncertainty. Do not force it into a known technical competency or discard it because of taxonomy coverage."
+        }
+      },
+      "taxonomy_version": "341011afa9de5f1a23aecfec3a51a27f179a6609ef59075a5a0ab99a2c19fa17",
+      "competency_catalog": {
+        "networking": "Analysis, configuration, or diagnosis of network communication, protocols, traffic, and packet behavior.",
+        "operating_systems": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "cryptography": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "statistics": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "machine_learning": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "distributed_systems": "Competency explicitly named in Build Spec section 3; definition pending human validation.",
+        "programming": "Competency explicitly named in Build Spec section 4; definition pending human validation.",
+        "security": "Analysis or implementation of controls, vulnerabilities, threats, detection, or incident response for protecting systems and information.",
+        "policy_governance": "Competency explicitly named as policy and governance in Build Spec section 4; definition pending human validation.",
+        "risk": "Competency explicitly named in Build Spec section 4; definition pending human validation.",
+        "quantitative_analysis": "Systematic use and interpretation of mathematical or quantitative methods to analyze data, uncertainty, relationships, or modeled behavior.",
+        "structural_analysis": "Application of mechanics and analytical methods to model or evaluate structural response under stated loads, combinations, or constraints.",
+        "structural_design": "Selection, sizing, or detailing of structural systems or members to satisfy stated requirements or constraints.",
+        "mechanical_design": "Creation or refinement of mechanical parts and assemblies through explicit geometry, fit, interference, material, or functional choices.",
+        "engineering_simulation": "Construction, execution, or interpretation of numerical or physics-based models used to study an engineered system.",
+        "embedded_digital_systems": "Design or integration of digital logic, sensors, firmware, or control behavior within an embedded hardware system.",
+        "qualitative_research": "Systematic collection, coding, comparison, or interpretation of nonnumeric evidence to investigate a research question.",
+        "teaching_instruction": "Planning, delivering, adapting, or evaluating instruction, tutoring, or learning activities for identified learners."
+      },
+      "source_sha256": {
+        "source": "1d99dcce5e8e899377d6eb5f1e0591bc25526035b540b4d47a72d3381cca99cb"
+      },
+      "draft_response_sha256": "cf9c0671d20814d24b696006e68e2d82bff908920e73989faf4effde22170bcf",
+      "review_response_sha256": "a1413eadea06c4831aaa7cc2f70a59370c5f320a21535dc0fd26b212d4761949"
+    }
+  },
+  "differences_are_investigation_questions": true,
+  "differences": [
+    {
+      "field": "claims",
+      "provisional_reference": [
+        {
+          "statement": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.",
+          "category": "work",
+          "attribution": "student",
+          "presence": "reported_present"
+        }
+      ],
+      "model_prediction": [
+        {
+          "statement": "I mapped the clinic's referral workflow, interviewed five coordinators, and proposed a revised handoff checklist.",
+          "category": "activity",
+          "attribution": "student",
+          "presence": "reported_present"
+        }
+      ],
+      "question": "Does either claim segmentation or wording exceed the source?"
+    },
+    {
+      "field": "contexts",
+      "provisional_reference": [
+        {
+          "kind": "concept",
+          "label": "Workflow design"
+        },
+        {
+          "kind": "domain",
+          "label": "Healthcare operations"
+        }
+      ],
+      "model_prediction": [],
+      "question": "Which cited tools, domains, or concepts should remain context only?"
+    },
+    {
+      "field": "demonstrated_methods",
+      "provisional_reference": [
+        "Mapped an operational workflow using stakeholder interviews"
+      ],
+      "model_prediction": [
+        "process_improvement_proposal",
+        "qualitative_data_collection",
+        "workflow_design_and_optimization"
+      ],
+      "question": "Which performed methods are explicitly supported?"
+    },
+    {
+      "field": "competency_suggestions",
+      "provisional_reference": [
+        {
+          "competency_id": null,
+          "observed_skill": "Mapped an operational workflow using stakeholder interviews"
+        }
+      ],
+      "model_prediction": [
+        {
+          "competency_id": null,
+          "observed_skill": "process_improvement_proposal"
+        },
+        {
+          "competency_id": null,
+          "observed_skill": "qualitative_data_collection"
+        },
+        {
+          "competency_id": null,
+          "observed_skill": "workflow_design_and_optimization"
+        }
+      ],
+      "question": "Which competency routes are supported without inference?"
+    },
+    {
+      "field": "judgments",
+      "provisional_reference": {
+        "depth": [
+          "investigated"
+        ],
+        "ownership": [
+          "shared"
+        ]
+      },
+      "model_prediction": {
+        "depth": [
+          "designed"
+        ],
+        "ownership": [
+          "shared"
+        ]
+      },
+      "question": "Which ownership, depth, evaluation, or impact labels does the source support?"
+    },
+    {
+      "field": "unassessed",
+      "provisional_reference": [],
+      "model_prediction": [
+        "The adoption or implementation status of the proposed revised handoff checklist is not described.",
+        "The specific evaluation methods used to validate the new workflow or checklist are not described."
+      ],
+      "question": "Which source limitations must remain unassessed?"
+    }
+  ],
+  "human_review_status": "adjudicated",
+  "human_final_label": null,
+  "dataset_split": "unassigned",
+  "replay": {
+    "kind": "saved-output-deterministic-policy-replay",
+    "model_called": false,
+    "source_receipt_run": "qwen35-9b-stage5-dev-v12-affected-20260930",
+    "source_prompt_version": "understanding-v12+support-review-v12",
+    "human_labels_used_by_pipeline": false,
+    "source_receipt": "qa/stage5-dev-qwen-v12-affected/hr-stage4b-inter-clinical-workflow.json"
+  }
+}

@@ -104,9 +104,7 @@ def analyze_documents(
     review_instructions = (PROMPTS / "support_review_v1.txt").read_text("utf-8")
     payload: dict[str, JsonValue] = {
         "documents": [doc.model_dump(mode="json") for doc in documents],
-        "citation_passages": {
-            doc.id: _citation_passages(doc) for doc in documents
-        },
+        "citation_passages": {doc.id: _citation_passages(doc) for doc in documents},
         "rubric": rubric.model_dump(mode="json"),
         "allowed_competencies": dict(competency_catalog),
     }
@@ -228,7 +226,7 @@ def analyze_documents(
             model=client.model,
             completion_models=[first.model] + ([second.model] if second else []),
             response_ids=[first.response_id] + ([second.response_id] if second else []),
-            prompt_version="understanding-v10+support-review-v10",
+            prompt_version="understanding-v13+support-review-v13",
             prompt_sha256=fingerprint(instructions + "\n" + review_instructions),
             rubric_sha256=fingerprint(canonical_json(rubric)),
             rubric_snapshot=rubric,
