@@ -1,0 +1,26 @@
+[
+  {
+    "review_id": "hr-stage4b-ml-feature-design",
+    "review_domain": "machine_learning",
+    "lineage_group": "ml_pipeline_progression",
+    "source_sha256": "5225b9c3e6ad5b43345d8e982f399f9d8d5a7b367e2ecd1bf0c600e30200f196",
+    "status": "structural_failure",
+    "failure_stage": "provider_student_understanding",
+    "error": "Model endpoint unavailable or timed out",
+    "seconds": 180.69,
+    "difference_fields": [],
+    "case_artifact": "hr-stage4b-ml-feature-design.json"
+  },
+  {
+    "review_id": "hr-stage4b-research-peer-reviewed-explicit",
+    "review_domain": "research",
+    "lineage_group": "publication_claim_progression",
+    "source_sha256": "bc24fbcc2f27f682b41af8246b175f560900ac94428983b102247d6bfc86b827",
+    "status": "structural_failure",
+    "failure_stage": "provider_student_understanding",
+    "error": "Model endpoint unavailable or timed out",
+    "seconds": 180.23,
+    "difference_fields": [],
+    "case_artifact": "hr-stage4b-research-peer-reviewed-explicit.json"
+  }
+]

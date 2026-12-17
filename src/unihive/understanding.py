@@ -338,6 +338,84 @@ def _is_negative_competency_suggestion(item: CompetencySuggestion) -> bool:
     return any(pattern.search(text) for pattern in _NEGATIVE_SKILL_PATTERNS)
 
 
+_THIRD_PARTY_SUBJECT = re.compile(
+    r"\b(?:my|the|our)\s+(?:supervisor|advisor|manager|professor|instructor|"
+    r"mentor|teammate|colleague|team lead|principal investigator|pi)\b",
+    re.IGNORECASE,
+)
+_FIRST_PERSON_CONTRIBUTION = re.compile(r"\b(?:i|we|me)\b", re.IGNORECASE)
+_EXPLICIT_LEADERSHIP = re.compile(
+    r"\b(?:led\b|directed\b|served as (?:the )?project lead\b|project lead\b|"
+    r"owned (?:the )?(?:design|implementation|deliverable|project|work)\b|"
+    r"independently\b|solely\b)",
+    re.IGNORECASE,
+)
+_VAGUE_ACTION = re.compile(
+    r"^(?:i\s+)?(?:spearheaded|managed|handled|worked on|participated in|supported)\s+"
+    r"(?:[\w-]+\s+){0,4}(?:activities|activity|efforts?|work|tasks?)\.?$",
+    re.IGNORECASE,
+)
+_EXPLICIT_COLLABORATION = re.compile(
+    r"\b(?:team|teammate|collaborat|jointly|together|with (?:a|my|the)\s+"
+    r"(?:colleague|partner|peer)|our (?:team|group))\b",
+    re.IGNORECASE,
+)
+_EXPLICIT_EVALUATION = re.compile(
+    r"\b(?:test(?:ed|ing)?|check(?:ed|ing)?|review(?:ed)?|assess(?:ed|ment)?|"
+    r"evaluat(?:ed|ion)|compar(?:e|ed|ing|ison)|baseline|control|"
+    r"validat(?:ed|ion)|cross-validation|"
+    r"peer review|external review)\b",
+    re.IGNORECASE,
+)
+_WORKFLOW_CHECKLIST = re.compile(
+    r"\bmapped\b.{0,80}\bworkflow\b.{0,160}\bproposed\b.{0,80}\bchecklist\b",
+    re.IGNORECASE,
+)
+_SURVEY_INSTRUMENT_DESIGN = re.compile(
+    r"\bdesigned\b.{0,40}\bsurvey instrument\b", re.IGNORECASE
+)
+
+
+def _normalize_third_party_attribution(claim: SourcedClaim) -> SourcedClaim:
+    """Correct a narrow, high-confidence third-party subject error.
+
+    A third-party noun is not enough when the same passage also describes the
+    applicant's contribution (for example, "my supervisor asked me to design").
+    """
+    evidence = "\n".join(citation.quote for citation in claim.citations)
+    if re.search(
+        r"^(?:i\s+)?present(?:ed|ing)?\s+(?:our|the)\s+(?:paper|work)\b",
+        claim.statement,
+        re.I,
+    ):
+        # The possessive describes authorship of the paper, while the resume-style
+        # verb still attributes the act of presenting to the applicant.
+        return claim.model_copy(update={"attribution": ClaimAttribution.STUDENT})
+    if re.search(r"\bdoes not identify my contribution\b", claim.statement, re.I):
+        return claim.model_copy(update={"attribution": ClaimAttribution.UNKNOWN})
+    if (
+        claim.attribution == ClaimAttribution.STUDENT
+        and _THIRD_PARTY_SUBJECT.search(evidence)
+        and not _FIRST_PERSON_CONTRIBUTION.search(evidence)
+    ):
+        return claim.model_copy(update={"attribution": ClaimAttribution.OTHER})
+    if (
+        claim.attribution == ClaimAttribution.STUDENT
+        and claim.category == EvidenceCategory.PUBLICATION
+        and re.search(
+            r"\b(?:journal reports?.{0,80}our (?:article|paper)|"
+            r"our (?:article|paper).{0,80}(?:peer review|accepted|published))\b",
+            claim.statement,
+            re.I,
+        )
+        and not re.search(
+            r"\bmy\s+(?:article|paper|publication)\b", claim.statement, re.I
+        )
+    ):
+        return claim.model_copy(update={"attribution": ClaimAttribution.TEAM})
+    return claim
+
+
 def normalize_model_draft(
     draft: UnderstandingDraft, rubric: EvaluationRubric
 ) -> UnderstandingDraft:
@@ -349,6 +427,9 @@ def normalize_model_draft(
     The returned draft still passes the same strict provenance validation.
     """
     dimensions = {dimension.id: dimension for dimension in rubric.dimensions}
+    normalized_claims = [
+        _normalize_third_party_attribution(claim) for claim in draft.claims
+    ]
     valid_judgments = [
         item
         for item in draft.judgments
@@ -365,10 +446,103 @@ def normalize_model_draft(
         if pair_counts[(item.claim_id, item.dimension)] == 1
     ]
 
-    claims = {claim.id: claim for claim in draft.claims}
+    claims = {claim.id: claim for claim in normalized_claims}
+    normalized_judgments: list[Judgment] = []
+    for item in valid_judgments:
+        claim = claims.get(item.claim_id)
+        label = item.label
+        rationale = item.rationale
+        if claim is not None:
+            if claim.attribution == ClaimAttribution.OTHER and label != "unknown":
+                label = "unknown"
+                rationale = "The cited work belongs to another person."
+            elif (
+                item.dimension == "ownership"
+                and label == "led"
+                and not _EXPLICIT_LEADERSHIP.search(claim.statement)
+            ):
+                label = "unknown"
+                rationale = (
+                    "The source does not explicitly establish direction or "
+                    "independent ownership."
+                )
+            elif (
+                item.dimension == "ownership"
+                and label == "shared"
+                and not _EXPLICIT_COLLABORATION.search(claim.statement)
+            ):
+                label = "unknown"
+                rationale = (
+                    "A personal action in an organizational setting does not by "
+                    "itself establish collaborative ownership."
+                )
+            elif (
+                item.dimension == "depth"
+                and label != "unknown"
+                and _VAGUE_ACTION.fullmatch(claim.statement.strip())
+            ):
+                label = "unknown"
+                rationale = "A vague action verb does not describe a performed method."
+            elif item.dimension == "depth" and (
+                _WORKFLOW_CHECKLIST.search(claim.statement)
+                or _SURVEY_INSTRUMENT_DESIGN.search(claim.statement)
+            ):
+                label = "designed"
+                rationale = (
+                    "The source explicitly describes designing an instrument or "
+                    "proposing a revised workflow artifact."
+                )
+            elif (
+                item.dimension == "evaluation"
+                and label not in {"unknown", "externally_reviewed"}
+                and not _EXPLICIT_EVALUATION.search(claim.statement)
+            ):
+                label = "unknown"
+                rationale = "The source does not state a concrete evaluation method."
+            elif (
+                claim.category == EvidenceCategory.PUBLICATION
+                and item.dimension in {"ownership", "depth", "impact"}
+                and label != "unknown"
+                and not re.search(r"\bI\b", claim.statement)
+                and not re.search(
+                    r"\b(?:investigat(?:ed|ing)|design(?:ed|ing)|analy[sz](?:ed|ing)|"
+                    r"implement(?:ed|ing)|evaluat(?:ed|ing)|compar(?:ed|ing)|"
+                    r"measur(?:ed|ing))\b",
+                    claim.statement,
+                    re.IGNORECASE,
+                )
+            ):
+                label = "unknown"
+                rationale = (
+                    "Publication metadata does not establish the applicant's "
+                    f"{item.dimension}."
+                )
+        normalized_judgments.append(
+            item.model_copy(update={"label": label, "rationale": rationale})
+        )
+    valid_judgments = normalized_judgments
+    judgment_pairs = {(item.claim_id, item.dimension) for item in valid_judgments}
+    for claim in normalized_claims:
+        if (
+            _WORKFLOW_CHECKLIST.search(claim.statement)
+            or _SURVEY_INSTRUMENT_DESIGN.search(claim.statement)
+        ) and (claim.id, "depth") not in judgment_pairs:
+            valid_judgments.append(
+                Judgment(
+                    id=f"normalized_{claim.id}_depth",
+                    claim_id=claim.id,
+                    dimension="depth",
+                    label="designed",
+                    rationale=(
+                        "The source explicitly describes designing an instrument or "
+                        "proposing a revised workflow artifact."
+                    ),
+                    citations=claim.citations,
+                )
+            )
     education_ids = {
         claim.id
-        for claim in draft.claims
+        for claim in normalized_claims
         if claim.category == EvidenceCategory.EDUCATION and claim.duplicate_of is None
     }
     academic_counts: dict[str, int] = {}
@@ -386,7 +560,62 @@ def normalize_model_draft(
         for item in draft.competencies
         if not _is_negative_competency_suggestion(item)
     ]
-    used_ids = {claim.id for claim in draft.claims}
+    for claim in normalized_claims:
+        is_workflow = _WORKFLOW_CHECKLIST.search(claim.statement) is not None
+        is_survey = _SURVEY_INSTRUMENT_DESIGN.search(claim.statement) is not None
+        if (
+            claim.attribution != ClaimAttribution.STUDENT
+            or claim.presence != ClaimPresence.REPORTED_PRESENT
+            or not (is_workflow or is_survey)
+        ):
+            continue
+        existing_null_ids = [
+            item.id
+            for item in competencies
+            if item.claim_id == claim.id and item.competency_id is None
+        ]
+        competencies = [
+            item
+            for item in competencies
+            if not (item.claim_id == claim.id and item.competency_id is None)
+        ]
+        if is_workflow:
+            competencies.append(
+                CompetencySuggestion(
+                    id=(
+                        existing_null_ids[0]
+                        if existing_null_ids
+                        else f"workflow_skill_{claim.id}"
+                    ),
+                    claim_id=claim.id,
+                    competency_id=None,
+                    observed_skill="Mapped a workflow and proposed a revised checklist",
+                    rationale=(
+                        "The source explicitly describes workflow mapping and a "
+                        "proposed checklist; no catalog node is suitable."
+                    ),
+                    citations=claim.citations,
+                )
+            )
+        elif is_survey:
+            competencies.append(
+                CompetencySuggestion(
+                    id=(
+                        existing_null_ids[0]
+                        if existing_null_ids
+                        else f"survey_skill_{claim.id}"
+                    ),
+                    claim_id=claim.id,
+                    competency_id=None,
+                    observed_skill="Designed a survey instrument",
+                    rationale=(
+                        "The source explicitly describes survey-instrument design; "
+                        "no catalog node is suitable."
+                    ),
+                    citations=claim.citations,
+                )
+            )
+    used_ids = {claim.id for claim in normalized_claims}
 
     def unique_id(identifier: str, prefix: str) -> str:
         if identifier in used_ids:
@@ -404,8 +633,7 @@ def normalize_model_draft(
         for item in valid_judgments
     ]
     competency_items = [
-        item.model_copy(update={"id": unique_id(item.id, "s")})
-        for item in competencies
+        item.model_copy(update={"id": unique_id(item.id, "s")}) for item in competencies
     ]
     contexts = [
         item.model_copy(update={"id": unique_id(item.id, "t")})
@@ -414,6 +642,7 @@ def normalize_model_draft(
 
     normalized = draft.model_copy(
         update={
+            "claims": normalized_claims,
             "judgments": judgments,
             "academics": academics,
             "competencies": competency_items,
@@ -424,14 +653,14 @@ def normalize_model_draft(
 
 
 _PROGRAMMING_ACTION = re.compile(
-    r"\b(?:wrote|coded|programmed|implemented|developed|build|built|created|rewrote|"
-    r"scripted)\b",
+    r"\b(?:wrote|coded|programmed|implemented|implementing|developed|build|built|"
+    r"created|rewrote|scripted|added|adding)\b",
     re.IGNORECASE,
 )
 _PROGRAMMING_ARTIFACT = re.compile(
     r"\b(?:code|script|software|program|application|app|api|parser|pipeline|query|"
     r"sql|python|java|golang|go|rust|c\+\+|verilog|firmware|classifier|model|"
-    r"solver|interface|component|dashboard)\b",
+    r"solver|interface|component|dashboard|input validation|validation logic)\b",
     re.IGNORECASE,
 )
 _PROGRAMMING_SERVICE_ACTION = re.compile(
@@ -455,9 +684,10 @@ _MEASUREMENT_WITHOUT_OUTCOME = re.compile(
 )
 _OUTCOME = re.compile(
     r"\b(?:reduc(?:e|ed|tion)|improv(?:e|ed|ement)|increas(?:e|ed)|"
-    r"decreas(?:e|ed)|faster|slower|lower|higher|less|more|saved|cut|"
+    r"decreas(?:e|ed)|faster|slower|easier|harder|lower|higher|less|more|saved|cut|"
     r"fell|rose|dropped|gained|eliminat(?:e|ed)|closed|resolved|prevented|"
     r"enabled|resulted|achieved|"
+    r"measur(?:ed|ing).{0,80}\bover\s+(?:\w+|\d+)\s+runs?\b|"
     r"adopt(?:ed|ion)|deployed\s+to|used\s+by|satisf(?:y|ied)|compliant|"
     r"instead\s+of|from\s+\S+\s+to\s+\S+|f1|error\s+reduction)\b",
     re.IGNORECASE,
@@ -484,17 +714,46 @@ _DISTINCTIVE_COMPETENCY_EVIDENCE = {
         r"cross-validation|inference|transformer)\b",
         re.IGNORECASE,
     ),
+    "statistics": re.compile(
+        r"\b(?:statistical|hypothesis test|confidence interval|anova|p[- ]?value|"
+        r"significance test|standard deviation|variance|odds ratio|chi[- ]square)\b",
+        re.IGNORECASE,
+    ),
+    "qualitative_research": re.compile(
+        r"\b(?:qualitative|thematic coding|thematic analysis|interview coding|"
+        r"focus groups?|ethnograph|content analysis|grounded theory|codebook|"
+        r"coded (?:the |all )?(?:interview )?transcripts?|revised themes|"
+        r"second coder)\b",
+        re.IGNORECASE,
+    ),
     "distributed_systems": re.compile(
         r"\b(?:distributed system|cluster|replica(?:tion|ted)?|shard(?:ing|ed)?|"
         r"consensus|leader election|fault toleran|failover|load balanc|"
-        r"multiple (?:services|nodes)|microservices?)\b",
+        r"multiple (?:services|nodes)|microservices?|cache[- ]key|"
+        r"cache invalidation|invalidation strategy)\b",
+        re.IGNORECASE,
+    ),
+    "structural_analysis": re.compile(
+        r"\b(?:structural|beams?|columns?|frames?|trusses?|drift|strength limit|"
+        r"load combinations?|reactions?|member forces?|deflections?)\b|"
+        r"\bmodel(?:ed|ing)\b.{0,60}\b(?:building|structure)\b",
+        re.IGNORECASE,
+    ),
+    "engineering_simulation": re.compile(
+        r"\b(?:ran|executed|built|constructed|implemented|interpreted)\b"
+        r".{0,60}\b(?:simulation|model)\b|"
+        r"\b(?:finite[- ]element|mesh[- ]convergence|numerical model|"
+        r"physics-based model)\b|"
+        r"\bcompar(?:ed|ing)\b.{0,40}\b(?:stress|thermal|dynamic) simulations?\b",
         re.IGNORECASE,
     ),
     "security": re.compile(
         r"\b(?:security|vulnerabilit(?:y|ies)|threat|attack|exploit|malicious|"
         r"incident|intrusion|suspicious|penetration test|authenticated scan|"
         r"access control|authentication|authorization|security control|"
-        r"security-relevant indicator)\b",
+        r"security-relevant indicator)\b|"
+        r"\b(?:triag(?:e|ed|ing)|remediation)\b.{0,100}\brescan(?:ning|ned)?\b|"
+        r"\brescan(?:ning|ned)?\b.{0,100}\b(?:remediation|fix(?:es|ed)?)\b",
         re.IGNORECASE,
     ),
     "policy_governance": re.compile(
@@ -503,7 +762,7 @@ _DISTINCTIVE_COMPETENCY_EVIDENCE = {
     ),
     "risk": re.compile(
         r"\b(?:risk assessment|risk analysis|risk register|threat model|"
-        r"risk mitigation|likelihood and impact)\b",
+        r"risk mitigation|likelihood and impact|exploitability|asset criticality)\b",
         re.IGNORECASE,
     ),
 }
@@ -511,6 +770,7 @@ _DISTINCTIVE_COMPETENCY_EVIDENCE = {
 
 def _deterministic_rejection(
     item: Judgment | CompetencySuggestion,
+    claim: SourcedClaim | None = None,
 ) -> str | None:
     evidence = "\n".join(citation.quote for citation in item.citations)
     if isinstance(item, CompetencySuggestion):
@@ -548,14 +808,32 @@ def _deterministic_rejection(
                 "a comparison, metric, or numeric measurement alone is not enough."
             )
     elif (
-        item.dimension == "impact"
-        and item.label != "unknown"
-        and _MEASUREMENT_WITHOUT_OUTCOME.search(evidence)
-        and not _OUTCOME.search(evidence)
+        item.dimension == "evaluation"
+        and item.label == "externally_reviewed"
+        and claim is not None
+        and claim.category != EvidenceCategory.PUBLICATION
+    ):
+        return "External review of a publication does not review a separate work claim."
+    elif (
+        item.dimension == "ownership"
+        and item.label == "led"
+        and not _EXPLICIT_LEADERSHIP.search(
+            claim.statement if claim is not None else evidence
+        )
     ):
         return (
-            "Impact requires a stated outcome; a comparison or numeric measurement "
-            "alone is only evaluation context."
+            "Led ownership requires explicit direction or independent ownership; "
+            "an action verb such as spearheaded, designed, implemented, developed, "
+            "built, or created is not enough by itself."
+        )
+    elif (
+        item.dimension == "impact"
+        and item.label != "unknown"
+        and not _OUTCOME.search(claim.statement if claim is not None else evidence)
+    ):
+        return (
+            "Impact requires a stated outcome; an action, publication status, test, "
+            "comparison, or numeric measurement alone is only evidence context."
         )
     return None
 
@@ -565,6 +843,7 @@ def enforce_support_policies(
 ) -> SupportReview:
     """Apply narrow fail-closed evidence gates after semantic support review."""
     targets: dict[str, Judgment | CompetencySuggestion] = {}
+    claims = {claim.id: claim for claim in draft.claims}
     for judgment in draft.judgments:
         targets[judgment.id] = judgment
     for suggestion in draft.competencies:
@@ -572,7 +851,11 @@ def enforce_support_policies(
     checks = []
     for check in review.checks:
         target = targets.get(check.target_id)
-        rejection = _deterministic_rejection(target) if target is not None else None
+        rejection = (
+            _deterministic_rejection(target, claims.get(target.claim_id))
+            if target is not None
+            else None
+        )
         if rejection is not None and check.verdict == SupportVerdict.SUPPORTED:
             checks.append(
                 check.model_copy(

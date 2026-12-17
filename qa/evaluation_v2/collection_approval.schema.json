@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "EvidenceKind": {
+      "enum": [
+        "resume",
+        "academic_project",
+        "research_description",
+        "internship",
+        "publication",
+        "other_student_evidence"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_set_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Case Set Sha256",
+      "type": "string"
+    },
+    "approver_id": {
+      "minLength": 1,
+      "title": "Approver Id",
+      "type": "string"
+    },
+    "approved_at": {
+      "format": "date-time",
+      "title": "Approved At",
+      "type": "string"
+    },
+    "domain_tags_reviewed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Domain Tags Reviewed",
+      "type": "array"
+    },
+    "evidence_kinds_reviewed": {
+      "items": {
+        "$ref": "#/$defs/EvidenceKind"
+      },
+      "title": "Evidence Kinds Reviewed",
+      "type": "array"
+    },
+    "selection_rationale": {
+      "minLength": 1,
+      "title": "Selection Rationale",
+      "type": "string"
+    },
+    "known_coverage_gaps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Known Coverage Gaps",
+      "type": "array"
+    },
+    "approval_record_ref": {
+      "minLength": 1,
+      "title": "Approval Record Ref",
+      "type": "string"
+    },
+    "fit_for_stated_benchmark_scope": {
+      "title": "Fit For Stated Benchmark Scope",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "case_set_sha256",
+    "approver_id",
+    "approved_at",
+    "domain_tags_reviewed",
+    "evidence_kinds_reviewed",
+    "selection_rationale",
+    "known_coverage_gaps",
+    "approval_record_ref",
+    "fit_for_stated_benchmark_scope"
+  ],
+  "title": "CollectionApproval",
+  "type": "object"
+}

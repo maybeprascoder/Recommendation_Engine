@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "rubric_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Rubric Sha256",
+      "type": "string"
+    },
+    "approver_id": {
+      "minLength": 1,
+      "title": "Approver Id",
+      "type": "string"
+    },
+    "approved_at": {
+      "format": "date-time",
+      "title": "Approved At",
+      "type": "string"
+    },
+    "approval_record_ref": {
+      "minLength": 1,
+      "title": "Approval Record Ref",
+      "type": "string"
+    },
+    "annotation_protocol_version": {
+      "minLength": 1,
+      "title": "Annotation Protocol Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rubric_sha256",
+    "approver_id",
+    "approved_at",
+    "approval_record_ref",
+    "annotation_protocol_version"
+  ],
+  "title": "RubricApproval",
+  "type": "object"
+}

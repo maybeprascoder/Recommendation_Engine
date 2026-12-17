@@ -659,6 +659,9 @@ def main() -> int:
         if args.live_focus
         else [c for c in available if c.id in args.cases]
     )
+    from qa.frozen_evaluation import reject_reserved_sources
+
+    reject_reserved_sources([case.source_text for case in chosen])
     taxonomy = load_taxonomy()
     provider_client = (
         CompatibleChatClient.from_environment() if args.mode == "live" else None

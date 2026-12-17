@@ -1,0 +1,209 @@
+{
+  "schema_version": "evaluation-label-batch-v1",
+  "frozen_manifest_sha256": "3b0ce7fd83bd85955bc88b2ececae84d2ac944fcdb9a26a6bbf9da7e52bc64f8",
+  "selection_seed": "unihive-blind-label-batch-v1-2026-10-16",
+  "selection_rule": "One case per frozen evaluation lineage; two per domain; five per synthetic suffix stratum. Source IDs and lineage only, without provisional/model/final labels.",
+  "dispatch_status": "held_for_independence_decision",
+  "cases": [
+    {
+      "blind_id": "EV1-08A260760B",
+      "review_id": "hr-synthetic-v1-electrical_embedded-fpga-logic-04",
+      "domain": "electrical_embedded",
+      "lineage_group": "syn-v1-electrical_embedded-fpga-logic",
+      "source_fingerprint": "6ef0a2f2e1d7c30662593dd9c6aceabb8d0abf4a7c895182ee529e7fd8a54fc9",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-electrical_embedded-fpga-logic-04"
+    },
+    {
+      "blind_id": "EV1-0F5A266775",
+      "review_id": "hr-synthetic-v1-electrical_embedded-oscilloscope-debug-02",
+      "domain": "electrical_embedded",
+      "lineage_group": "syn-v1-electrical_embedded-oscilloscope-debug",
+      "source_fingerprint": "d84e8d7edcde78b345212a3d402f535e1a010f8a51d4d16a2792491cc088661c",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-electrical_embedded-oscilloscope-debug-02"
+    },
+    {
+      "blind_id": "EV1-21792BC028",
+      "review_id": "hr-synthetic-v1-computer_science-sql-reconciliation-04",
+      "domain": "computer_science",
+      "lineage_group": "syn-v1-computer_science-sql-reconciliation",
+      "source_fingerprint": "3fd71844bbe1a3ced8f72bf593937ca9cd7ec2cacdab512747eed699fc66d3de",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-computer_science-sql-reconciliation-04"
+    },
+    {
+      "blind_id": "EV1-5865AB9CBA",
+      "review_id": "hr-synthetic-v1-cybersecurity-threat-model-01",
+      "domain": "cybersecurity",
+      "lineage_group": "syn-v1-cybersecurity-threat-model",
+      "source_fingerprint": "f21fff19a16af82bc989b66da956310f53cacb3a527b27fd18e7242b00b38f68",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-cybersecurity-threat-model-01"
+    },
+    {
+      "blind_id": "EV1-5A3D0F6BBF",
+      "review_id": "hr-synthetic-v1-semantic_traps-uncited-prestige-03",
+      "domain": "semantic_traps",
+      "lineage_group": "syn-v1-semantic_traps-uncited-prestige",
+      "source_fingerprint": "04f14085a3e290cdfa98a7f37fc022952e771b583297e2fba8b118bcc1d85252",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-semantic_traps-uncited-prestige-03"
+    },
+    {
+      "blind_id": "EV1-61827EF128",
+      "review_id": "hr-synthetic-v1-mechanical-mesh-convergence-03",
+      "domain": "mechanical",
+      "lineage_group": "syn-v1-mechanical-mesh-convergence",
+      "source_fingerprint": "03d53104c64c269120fe7107002ae5753017f251b033066a67be20b459b8c185",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-mechanical-mesh-convergence-03"
+    },
+    {
+      "blind_id": "EV1-62BF933A69",
+      "review_id": "hr-synthetic-v1-teaching-lab-demonstration-04",
+      "domain": "teaching",
+      "lineage_group": "syn-v1-teaching-lab-demonstration",
+      "source_fingerprint": "c7c27d530b3f695b901a8432f21a15e68d536d073718aaa52bb65b1edd45c264",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-teaching-lab-demonstration-04"
+    },
+    {
+      "blind_id": "EV1-692AEBBFB4",
+      "review_id": "hr-synthetic-v1-machine_learning-dataset-script-04",
+      "domain": "machine_learning",
+      "lineage_group": "syn-v1-machine_learning-dataset-script",
+      "source_fingerprint": "73ab6f46a10525c898131ebeb456faace2c20c8c66ea052ae585fd1e8e3594d5",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-machine_learning-dataset-script-04"
+    },
+    {
+      "blind_id": "EV1-6FC2A81386",
+      "review_id": "hr-synthetic-v1-interdisciplinary-agriculture-sensors-01",
+      "domain": "interdisciplinary",
+      "lineage_group": "syn-v1-interdisciplinary-agriculture-sensors",
+      "source_fingerprint": "5366d69814d61b4609670997153e65df18c1bf6f2669fbe58620db7c6797f9c4",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-interdisciplinary-agriculture-sensors-01"
+    },
+    {
+      "blind_id": "EV1-86ACC79D59",
+      "review_id": "hr-synthetic-v1-cybersecurity-secret-scanner-03",
+      "domain": "cybersecurity",
+      "lineage_group": "syn-v1-cybersecurity-secret-scanner",
+      "source_fingerprint": "7c1e9bf3ea4a46b6c84d6e1d1af69da176cd3a08969690a56747972c8b0c7d95",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-cybersecurity-secret-scanner-03"
+    },
+    {
+      "blind_id": "EV1-9762AEF1E4",
+      "review_id": "hr-synthetic-v1-mechanical-vibration-study-01",
+      "domain": "mechanical",
+      "lineage_group": "syn-v1-mechanical-vibration-study",
+      "source_fingerprint": "7ab68cd6a362076005ca94acb68b4ab2c802563dae4d7ade3b484eabadf1516c",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-mechanical-vibration-study-01"
+    },
+    {
+      "blind_id": "EV1-9F53A30E2A",
+      "review_id": "hr-synthetic-v1-civil-traffic-counts-03",
+      "domain": "civil",
+      "lineage_group": "syn-v1-civil-traffic-counts",
+      "source_fingerprint": "333f4fe2e09ccae5d85ead0e05cbddfcbac6e89d7e6a61738ad121ca747d6009",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-civil-traffic-counts-03"
+    },
+    {
+      "blind_id": "EV1-A785E3CA5F",
+      "review_id": "hr-synthetic-v1-semantic_traps-self-report-verification-01",
+      "domain": "semantic_traps",
+      "lineage_group": "syn-v1-semantic_traps-self-report-verification",
+      "source_fingerprint": "ced7e4b2d3f229ced80905cb3a82f722f96ca4a5beab41d152875d8b2109c25f",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-semantic_traps-self-report-verification-01"
+    },
+    {
+      "blind_id": "EV1-AD6C1B1C89",
+      "review_id": "hr-synthetic-v1-computer_science-frontend-form-02",
+      "domain": "computer_science",
+      "lineage_group": "syn-v1-computer_science-frontend-form",
+      "source_fingerprint": "117b1b5c485dc61a787897bf1d2890111530dda5a0864eb09a2636d0162e3b88",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-computer_science-frontend-form-02"
+    },
+    {
+      "blind_id": "EV1-C2E6976A01",
+      "review_id": "hr-synthetic-v1-research-reproducibility-code-02",
+      "domain": "research",
+      "lineage_group": "syn-v1-research-reproducibility-code",
+      "source_fingerprint": "8990947d0fe6ddbe3f97f7e7510946265b4424521c09927fdaa5121064077378",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-research-reproducibility-code-02"
+    },
+    {
+      "blind_id": "EV1-DD2DE8D161",
+      "review_id": "hr-synthetic-v1-civil-construction-sequence-01",
+      "domain": "civil",
+      "lineage_group": "syn-v1-civil-construction-sequence",
+      "source_fingerprint": "a3152332bbe1fa64b9aaebc4469daa544af196021fb643f712bab23d4f17b05d",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-civil-construction-sequence-01"
+    },
+    {
+      "blind_id": "EV1-F64A2F3CEE",
+      "review_id": "hr-synthetic-v1-teaching-attendance-reminders-02",
+      "domain": "teaching",
+      "lineage_group": "syn-v1-teaching-attendance-reminders",
+      "source_fingerprint": "86b041fc36c140d4b5595a6ca0dedb874e1e0b858643567ff84943138eded4bf",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-teaching-attendance-reminders-02"
+    },
+    {
+      "blind_id": "EV1-FCAD75DC0F",
+      "review_id": "hr-synthetic-v1-interdisciplinary-community-routing-03",
+      "domain": "interdisciplinary",
+      "lineage_group": "syn-v1-interdisciplinary-community-routing",
+      "source_fingerprint": "1597841c7851dda0b280c9f74400fee326a1eaa27604ddf424f8fdf0509605dd",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-interdisciplinary-community-routing-03"
+    },
+    {
+      "blind_id": "EV1-FCFF93B547",
+      "review_id": "hr-synthetic-v1-research-preprint-code-04",
+      "domain": "research",
+      "lineage_group": "syn-v1-research-preprint-code",
+      "source_fingerprint": "3cd01bc9c8acfea264cfb40447d4561ef6c915091e73b61556c47ce79994dda6",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-research-preprint-code-04"
+    },
+    {
+      "blind_id": "EV1-FF5AF094CD",
+      "review_id": "hr-synthetic-v1-machine_learning-calibration-02",
+      "domain": "machine_learning",
+      "lineage_group": "syn-v1-machine_learning-calibration",
+      "source_fingerprint": "25f9dffc4ca53a3c1785497e76c8dcf6ec2032bc3828e07aa7c4264e8deb0d09",
+      "source_document_id": "source",
+      "source_fixture_path": "tests/fixtures/understanding/synthetic_provisional_v1.json",
+      "source_fixture_case_id": "hr-synthetic-v1-machine_learning-calibration-02"
+    }
+  ]
+}

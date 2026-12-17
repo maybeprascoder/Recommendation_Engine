@@ -1,0 +1,111 @@
+[
+  {
+    "review_id": "hr-stage4b-trap-action-verb",
+    "review_domain": "semantic_traps",
+    "lineage_group": "unsupported_inference_traps",
+    "source_sha256": "46d94e91a25ef92e5af88761f5f2f2acac4a2f3bdf3fdcdfa6d6358229e4c52e",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 53.2,
+    "difference_fields": [
+      "claims",
+      "contexts",
+      "judgments",
+      "questions",
+      "unassessed"
+    ],
+    "case_artifact": "hr-stage4b-trap-action-verb.json"
+  },
+  {
+    "review_id": "hr-stage4b-trap-third-party",
+    "review_domain": "semantic_traps",
+    "lineage_group": "presence_and_attribution_traps",
+    "source_sha256": "8110c2222460abf906a7ee92e38856e45ce2ee00e9a92d952583591ca9e94b4e",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 42.64,
+    "difference_fields": [
+      "claims",
+      "contexts",
+      "demonstrated_methods",
+      "questions"
+    ],
+    "case_artifact": "hr-stage4b-trap-third-party.json"
+  },
+  {
+    "review_id": "hr-stage4b-ml-feature-design",
+    "review_domain": "machine_learning",
+    "lineage_group": "ml_pipeline_progression",
+    "source_sha256": "5225b9c3e6ad5b43345d8e982f399f9d8d5a7b367e2ecd1bf0c600e30200f196",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 73.92,
+    "difference_fields": [
+      "contexts",
+      "demonstrated_methods",
+      "competency_suggestions",
+      "judgments",
+      "questions"
+    ],
+    "case_artifact": "hr-stage4b-ml-feature-design.json"
+  },
+  {
+    "review_id": "hr-stage4b-ee-counter-implemented",
+    "review_domain": "electrical_embedded",
+    "lineage_group": "verilog_progression",
+    "source_sha256": "1bbb2fccfdd7fd7686ecc6d4e451482c545b1f422e1f38ed09bc6868c25b0596",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 92.51,
+    "difference_fields": [
+      "claims",
+      "contexts",
+      "demonstrated_methods",
+      "competency_suggestions",
+      "judgments",
+      "questions"
+    ],
+    "case_artifact": "hr-stage4b-ee-counter-implemented.json"
+  },
+  {
+    "review_id": "hr-stage4b-inter-clinical-workflow",
+    "review_domain": "interdisciplinary",
+    "lineage_group": "unmapped_and_ambiguous_work",
+    "source_sha256": "1d99dcce5e8e899377d6eb5f1e0591bc25526035b540b4d47a72d3381cca99cb",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 73.05,
+    "difference_fields": [
+      "claims",
+      "contexts",
+      "demonstrated_methods",
+      "competency_suggestions",
+      "judgments",
+      "questions"
+    ],
+    "case_artifact": "hr-stage4b-inter-clinical-workflow.json"
+  },
+  {
+    "review_id": "hr-stage4b-research-peer-reviewed-explicit",
+    "review_domain": "research",
+    "lineage_group": "publication_claim_progression",
+    "source_sha256": "bc24fbcc2f27f682b41af8246b175f560900ac94428983b102247d6bfc86b827",
+    "status": "completed",
+    "failure_stage": null,
+    "error": null,
+    "seconds": 125.09,
+    "difference_fields": [
+      "claims",
+      "contexts",
+      "demonstrated_methods",
+      "competency_suggestions",
+      "judgments"
+    ],
+    "case_artifact": "hr-stage4b-research-peer-reviewed-explicit.json"
+  }
+]

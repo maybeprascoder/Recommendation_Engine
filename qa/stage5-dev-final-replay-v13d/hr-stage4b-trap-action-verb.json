@@ -1,0 +1,355 @@
+{
+  "run_id": "qwen35-9b-stage5-dev-v11-affected-20260930",
+  "review_id": "hr-stage4b-trap-action-verb",
+  "review_domain": "semantic_traps",
+  "lineage_group": "unsupported_inference_traps",
+  "source_sha256": "46d94e91a25ef92e5af88761f5f2f2acac4a2f3bdf3fdcdfa6d6358229e4c52e",
+  "provider": "ollama-local",
+  "model": "qwen3.5:9b",
+  "prompt_version": "understanding-v11+support-review-v11",
+  "status": "completed",
+  "failure_stage": null,
+  "error": null,
+  "seconds": 53.2,
+  "raw_calls": [
+    {
+      "name": "student_understanding",
+      "prompt_version": "understanding-v11",
+      "status": "completed",
+      "seconds": 38.7,
+      "instructions_sha256": "e31331d957fa94d1828b60c489805b6b21f704198efd72499e72efdfe51d6c09",
+      "payload_sha256": "e384794305d47848b979b262bb17f015e34e7772623cd35cff8d02639a38eb42",
+      "schema_sha256": "05e17cea9b988449d8c5f824c4a86e0aa38582749915d47219b318722a6d0558",
+      "response_id": "2026-10-01T05:16:20.7204444Z",
+      "model": "qwen3.5:9b",
+      "text": "{\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"category\": \"activity\",\n      \"statement\": \"Spearheaded data migration activities.\",\n      \"attribution\": \"student\",\n      \"presence\": \"reported_present\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"Spearheaded data migration activities.\"\n        }\n      ],\n      \"duplicate_of\": null\n    }\n  ],\n  \"academics\": [],\n  \"judgments\": [\n    {\n      \"id\": \"j1\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"ownership\",\n      \"label\": \"led\",\n      \"rationale\": \"The verb 'Spearheaded' explicitly indicates that the student directed or independently owned the data migration activities.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"Spearheaded data migration activities.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j2\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"depth\",\n      \"label\": \"applied\",\n      \"rationale\": \"The description indicates the implementation or completion of a task ('data migration activities') using established methods, but does not describe specific design choices, adaptations to constraints, or investigative analysis.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"Spearheaded data migration activities.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j3\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"evaluation\",\n      \"label\": \"unknown\",\n      \"rationale\": \"No specific test, review, assessment method, baseline comparison, or external assessment is stated in the evidence.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"Spearheaded data migration activities.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j4\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"impact\",\n      \"label\": \"unknown\",\n      \"rationale\": \"No concrete outcome, measured result, adoption by users, or qualitative result is stated in the evidence.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"Spearheaded data migration activities.\"\n        }\n      ]\n    }\n  ],\n  \"competencies\": [],\n  \"contexts\": [],\n  \"questions\": [],\n  \"unassessed\": [\n    \"The specific technical methods used for the data migration (e.g., scripting languages, database tools, ETL frameworks) are not described; therefore, no programming or specific tool competencies can be suggested.\",\n    \"The scope of the 'data migration activities' is unknown; it could range from simple script execution to complex system architecture changes.\"\n  ]\n}",
+      "error": null
+    },
+    {
+      "name": "support_review",
+      "prompt_version": "support-review-v11",
+      "status": "completed",
+      "seconds": 14.49,
+      "instructions_sha256": "dfac67fe391b4bce4bf47e2bf6c7f992bca47ad077cf0befdaf0b4c4cd3c5430",
+      "payload_sha256": "5f34c2afd184da20b3e78fd4628c252a51beb603f41c0471c04b7de85c6ec43e",
+      "schema_sha256": "347a5fbc27fa5dac8363169edc0d34b215c7128b918cc870925046f81dd2e72d",
+      "response_id": "2026-10-01T05:16:35.2137467Z",
+      "model": "qwen3.5:9b",
+      "text": "{\n  \"checks\": [\n    {\n      \"target_id\": \"c1\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The claim accurately reflects the source text 'Spearheaded data migration activities.' The category 'activity' is appropriate for a general work description. The statement is present and correctly attributed to the student based on the provided evidence.\"\n    },\n    {\n      \"target_id\": \"j1\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'led' is supported by the verb 'Spearheaded,' which explicitly indicates directing or independently owning the work. The rationale correctly identifies this linguistic cue without inventing additional context.\"\n    },\n    {\n      \"target_id\": \"j2\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'applied' is supported because the text describes completing a task ('data migration activities') using established methods. The rationale correctly notes the absence of specific design choices or investigative analysis, fitting the 'applied' definition.\"\n    },\n    {\n      \"target_id\": \"j3\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'unknown' is supported because the source text contains no mention of tests, reviews, baselines, or external assessments. The rationale correctly identifies this absence.\"\n    },\n    {\n      \"target_id\": \"j4\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'unknown' is supported because the source text reports an action but states no concrete outcome, measured result, or adoption. The rationale correctly distinguishes between the action and the lack of stated impact.\"\n    }\n  ],\n  \"duplicate_groups\": []\n}",
+      "error": null
+    }
+  ],
+  "model_output": {
+    "response_version": "understanding-v3",
+    "requires_confirmation": true,
+    "scoring_enabled": false,
+    "documents": [
+      {
+        "id": "source",
+        "text": "Spearheaded data migration activities."
+      }
+    ],
+    "draft": {
+      "claims": [
+        {
+          "id": "c1",
+          "category": "activity",
+          "statement": "Spearheaded data migration activities.",
+          "attribution": "student",
+          "presence": "reported_present",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "Spearheaded data migration activities."
+            }
+          ],
+          "duplicate_of": null
+        }
+      ],
+      "academics": [],
+      "judgments": [
+        {
+          "id": "j1",
+          "claim_id": "c1",
+          "dimension": "ownership",
+          "label": "unknown",
+          "rationale": "The source does not explicitly establish direction or independent ownership.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "Spearheaded data migration activities."
+            }
+          ]
+        },
+        {
+          "id": "j2",
+          "claim_id": "c1",
+          "dimension": "depth",
+          "label": "unknown",
+          "rationale": "A vague action verb does not describe a performed method.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "Spearheaded data migration activities."
+            }
+          ]
+        },
+        {
+          "id": "j3",
+          "claim_id": "c1",
+          "dimension": "evaluation",
+          "label": "unknown",
+          "rationale": "No specific test, review, assessment method, baseline comparison, or external assessment is stated in the evidence.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "Spearheaded data migration activities."
+            }
+          ]
+        },
+        {
+          "id": "j4",
+          "claim_id": "c1",
+          "dimension": "impact",
+          "label": "unknown",
+          "rationale": "No concrete outcome, measured result, adoption by users, or qualitative result is stated in the evidence.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "Spearheaded data migration activities."
+            }
+          ]
+        }
+      ],
+      "competencies": [],
+      "contexts": [],
+      "questions": [],
+      "unassessed": [
+        "The specific technical methods used for the data migration (e.g., scripting languages, database tools, ETL frameworks) are not described; therefore, no programming or specific tool competencies can be suggested.",
+        "The scope of the 'data migration activities' is unknown; it could range from simple script execution to complex system architecture changes."
+      ]
+    },
+    "support_review": {
+      "checks": [
+        {
+          "target_id": "c1",
+          "verdict": "supported",
+          "explanation": "The claim accurately reflects the source text 'Spearheaded data migration activities.' The category 'activity' is appropriate for a general work description. The statement is present and correctly attributed to the student based on the provided evidence."
+        },
+        {
+          "target_id": "j1",
+          "verdict": "supported",
+          "explanation": "The label 'led' is supported by the verb 'Spearheaded,' which explicitly indicates directing or independently owning the work. The rationale correctly identifies this linguistic cue without inventing additional context."
+        },
+        {
+          "target_id": "j2",
+          "verdict": "supported",
+          "explanation": "The label 'applied' is supported because the text describes completing a task ('data migration activities') using established methods. The rationale correctly notes the absence of specific design choices or investigative analysis, fitting the 'applied' definition."
+        },
+        {
+          "target_id": "j3",
+          "verdict": "supported",
+          "explanation": "The label 'unknown' is supported because the source text contains no mention of tests, reviews, baselines, or external assessments. The rationale correctly identifies this absence."
+        },
+        {
+          "target_id": "j4",
+          "verdict": "supported",
+          "explanation": "The label 'unknown' is supported because the source text reports an action but states no concrete outcome, measured result, or adoption. The rationale correctly distinguishes between the action and the lack of stated impact."
+        }
+      ],
+      "duplicate_groups": []
+    },
+    "supported_claim_ids": [
+      "c1"
+    ],
+    "supported_judgment_ids": [],
+    "supported_competency_ids": [],
+    "supported_context_ids": [],
+    "questions": [
+      {
+        "claim_id": "c1",
+        "question": "Can you clarify the source and your contribution?",
+        "reason": "Led ownership requires explicit direction or independent ownership; an action verb such as spearheaded, designed, implemented, developed, built, or created is not enough by itself."
+      }
+    ],
+    "limitations": [
+      "Provisional qualitative rubric; the LLM supplies no numeric scores.",
+      "Model support review is not independent verification of achievements.",
+      "Institutions and venues have not been researched in this stage.",
+      "Student confirmation is required before configured mappings apply."
+    ],
+    "audit": {
+      "provider": "ollama-local",
+      "model": "qwen3.5:9b",
+      "completion_models": [
+        "qwen3.5:9b",
+        "qwen3.5:9b"
+      ],
+      "response_ids": [
+        "2026-10-01T05:16:20.7204444Z",
+        "2026-10-01T05:16:35.2137467Z"
+      ],
+      "prompt_version": "understanding-v11+support-review-v11",
+      "prompt_sha256": "5bf0f37c5876896fdf55768c13c081c60c98c2f0595246fed1841272e1c0c0fc",
+      "rubric_sha256": "57a32b95524c73e1b50257232cc40000132f839e66662608ddf72e4ece1a0c40",
+      "rubric_snapshot": {
+        "version": "qualitative-v1",
+        "provisional": true,
+        "validated_by": null,
+        "source": null,
+        "dimensions": [
+          {
+            "id": "ownership",
+            "description": "Individual contribution explicitly described in the evidence.",
+            "labels": {
+              "unknown": "Individual responsibility is not established.",
+              "assisted": "Explicitly supported another contributor or followed guided work.",
+              "shared": "Explicit individual contribution within collaborative work.",
+              "led": "Explicitly directed the work or independently owned the deliverable; a title or possessive like my thesis alone is insufficient."
+            }
+          },
+          {
+            "id": "depth",
+            "description": "Nature of the work demonstrated by the description, not prestige.",
+            "labels": {
+              "unknown": "A title, skill list, or credential alone does not describe the work.",
+              "applied": "Used established methods to implement or complete a described task.",
+              "designed": "Made and explained design choices or adapted methods to constraints.",
+              "investigated": "Investigated a question through an explicit method and analysis."
+            }
+          },
+          {
+            "id": "evaluation",
+            "description": "How the work was evaluated; no implied ordering across disciplines.",
+            "labels": {
+              "unknown": "No evaluation method is stated.",
+              "described": "A concrete test, review, or assessment method is stated.",
+              "compared": "Evaluation includes explicit baselines, alternatives, or controls.",
+              "externally_reviewed": "External assessment is explicitly stated; this remains a claim until verified."
+            }
+          },
+          {
+            "id": "impact",
+            "description": "Evidence describing results, separate from their independent verification.",
+            "labels": {
+              "unknown": "No result is stated.",
+              "reported": "A concrete outcome is reported without a measurement method.",
+              "measured": "An outcome and measurement method or comparison are stated.",
+              "adopted": "Actual use or adoption by identified users or an organization is stated."
+            }
+          }
+        ],
+        "category_guidance": {
+          "project": "Distinguish guided replication from individual design. Tool names do not establish depth. Preserve team contribution and ask about missing evaluation.",
+          "work": "Assess described responsibilities and contributions. Employer reputation and job title do not establish ownership. Do not sum overlapping durations.",
+          "research": "Unpublished research can demonstrate investigation. Evaluate methods and contribution independently of publication status; do not invent publications.",
+          "publication": "Separate paper content, authorship, and review status. Do not rank unfamiliar venues or assume arXiv entails peer review. Request metadata verification later.",
+          "coursework": "Preserve course and grade context. Enrollment alone does not establish mastery or independent implementation.",
+          "education": "Preserve every degree and original grade scale separately. No prestige adjustment or invented grade conversion. Do not infer completion from attendance dates.",
+          "activity": "Assess individual contribution in community, creative, leadership, and school activities without requiring technical work or publications.",
+          "other": "Preserve unfamiliar evidence and uncertainty. Do not force it into a known technical competency or discard it because of taxonomy coverage."
+        }
+      },
+      "taxonomy_version": "341011afa9de5f1a23aecfec3a51a27f179a6609ef59075a5a0ab99a2c19fa17",
+      "competency_catalog": {
+        "networking": "Analysis, configuration, or diagnosis of network communication, protocols, traffic, and packet behavior.",
+        "operating_systems": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "cryptography": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "statistics": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "machine_learning": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "distributed_systems": "Competency explicitly named in Build Spec section 3; definition pending human validation.",
+        "programming": "Competency explicitly named in Build Spec section 4; definition pending human validation.",
+        "security": "Analysis or implementation of controls, vulnerabilities, threats, detection, or incident response for protecting systems and information.",
+        "policy_governance": "Competency explicitly named as policy and governance in Build Spec section 4; definition pending human validation.",
+        "risk": "Competency explicitly named in Build Spec section 4; definition pending human validation.",
+        "quantitative_analysis": "Systematic use and interpretation of mathematical or quantitative methods to analyze data, uncertainty, relationships, or modeled behavior.",
+        "structural_analysis": "Application of mechanics and analytical methods to model or evaluate structural response under stated loads, combinations, or constraints.",
+        "structural_design": "Selection, sizing, or detailing of structural systems or members to satisfy stated requirements or constraints.",
+        "mechanical_design": "Creation or refinement of mechanical parts and assemblies through explicit geometry, fit, interference, material, or functional choices.",
+        "engineering_simulation": "Construction, execution, or interpretation of numerical or physics-based models used to study an engineered system.",
+        "embedded_digital_systems": "Design or integration of digital logic, sensors, firmware, or control behavior within an embedded hardware system.",
+        "qualitative_research": "Systematic collection, coding, comparison, or interpretation of nonnumeric evidence to investigate a research question.",
+        "teaching_instruction": "Planning, delivering, adapting, or evaluating instruction, tutoring, or learning activities for identified learners."
+      },
+      "source_sha256": {
+        "source": "46d94e91a25ef92e5af88761f5f2f2acac4a2f3bdf3fdcdfa6d6358229e4c52e"
+      },
+      "draft_response_sha256": "24fa81cf3a2d38fa1365fa5a0303a1bbc9419d464b5f958d5af8f2e646a6e92e",
+      "review_response_sha256": "32696059cd4aa6c20dc210ed7cf22224bb9dc7c68d3e3f65de4d0baacc851dc9"
+    }
+  },
+  "differences_are_investigation_questions": true,
+  "differences": [
+    {
+      "field": "claims",
+      "provisional_reference": [
+        {
+          "statement": "Spearheaded data migration activities.",
+          "category": "work",
+          "attribution": "student",
+          "presence": "reported_present"
+        }
+      ],
+      "model_prediction": [
+        {
+          "statement": "Spearheaded data migration activities.",
+          "category": "activity",
+          "attribution": "student",
+          "presence": "reported_present"
+        }
+      ],
+      "question": "Does either claim segmentation or wording exceed the source?"
+    },
+    {
+      "field": "contexts",
+      "provisional_reference": [
+        {
+          "kind": "domain",
+          "label": "Data migration"
+        }
+      ],
+      "model_prediction": [],
+      "question": "Which cited tools, domains, or concepts should remain context only?"
+    },
+    {
+      "field": "judgments",
+      "provisional_reference": {},
+      "model_prediction": {
+        "depth": [
+          "applied"
+        ]
+      },
+      "question": "Which ownership, depth, evaluation, or impact labels does the source support?"
+    },
+    {
+      "field": "questions",
+      "provisional_reference": [
+        "What decisions, tasks, and people did you personally direct?"
+      ],
+      "model_prediction": [
+        "Can you clarify the source and your contribution?"
+      ],
+      "question": "Which clarification questions are still needed?"
+    },
+    {
+      "field": "unassessed",
+      "provisional_reference": [],
+      "model_prediction": [
+        "The scope of the 'data migration activities' is unknown; it could range from simple script execution to complex system architecture changes.",
+        "The specific technical methods used for the data migration (e.g., scripting languages, database tools, ETL frameworks) are not described; therefore, no programming or specific tool competencies can be suggested."
+      ],
+      "question": "Which source limitations must remain unassessed?"
+    }
+  ],
+  "human_review_status": "adjudicated",
+  "human_final_label": null,
+  "dataset_split": "unassigned",
+  "replay": {
+    "kind": "saved-output-deterministic-policy-replay",
+    "model_called": false,
+    "source_receipt_run": "qwen35-9b-stage5-dev-v11-affected-20260930",
+    "source_prompt_version": "understanding-v11+support-review-v11",
+    "human_labels_used_by_pipeline": false,
+    "source_receipt": "qa/stage5-dev-qwen-v11-affected/hr-stage4b-trap-action-verb.json"
+  }
+}

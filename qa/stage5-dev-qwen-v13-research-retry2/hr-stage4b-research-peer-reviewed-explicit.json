@@ -1,0 +1,35 @@
+{
+  "run_id": "qwen35-9b-stage5-dev-v13-research-retry2-20261001",
+  "review_id": "hr-stage4b-research-peer-reviewed-explicit",
+  "review_domain": "research",
+  "lineage_group": "publication_claim_progression",
+  "source_sha256": "bc24fbcc2f27f682b41af8246b175f560900ac94428983b102247d6bfc86b827",
+  "provider": "ollama-local",
+  "model": "qwen3.5:9b",
+  "prompt_version": "understanding-v13",
+  "status": "structural_failure",
+  "failure_stage": "provider_student_understanding",
+  "error": "Model endpoint unavailable or timed out",
+  "seconds": 300.09,
+  "raw_calls": [
+    {
+      "name": "student_understanding",
+      "prompt_version": "understanding-v13",
+      "status": "provider_error",
+      "seconds": 300.07,
+      "instructions_sha256": "ad619c87aa302ed49ff2dbace7303ceb2485593a9c54c738797c750aa4670e8a",
+      "payload_sha256": "85692296c494b4f8fb2c75ca40fa67647ac85bbf04022d911d9ef5544a0ee69b",
+      "schema_sha256": "bea7d3a7f7789da31cc2f9c8eae180885cac6555dde91fdb531a4bd94dae015f",
+      "response_id": null,
+      "model": null,
+      "text": null,
+      "error": "Model endpoint unavailable or timed out"
+    }
+  ],
+  "model_output": null,
+  "differences_are_investigation_questions": true,
+  "differences": [],
+  "human_review_status": "adjudicated",
+  "human_final_label": null,
+  "dataset_split": "unassigned"
+}

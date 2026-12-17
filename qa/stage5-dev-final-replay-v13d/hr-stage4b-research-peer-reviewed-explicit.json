@@ -1,0 +1,627 @@
+{
+  "run_id": "qwen35-9b-stage5-dev-v12-affected-20260930",
+  "review_id": "hr-stage4b-research-peer-reviewed-explicit",
+  "review_domain": "research",
+  "lineage_group": "publication_claim_progression",
+  "source_sha256": "bc24fbcc2f27f682b41af8246b175f560900ac94428983b102247d6bfc86b827",
+  "provider": "ollama-local",
+  "model": "qwen3.5:9b",
+  "prompt_version": "understanding-v12+support-review-v12",
+  "status": "completed",
+  "failure_stage": null,
+  "error": null,
+  "seconds": 135.16,
+  "raw_calls": [
+    {
+      "name": "student_understanding",
+      "prompt_version": "understanding-v12",
+      "status": "completed",
+      "seconds": 88.58,
+      "instructions_sha256": "ba054e9e883f9475656c7f91239e6e8001ec41ae631809c78baa1b630b6c72e4",
+      "payload_sha256": "85692296c494b4f8fb2c75ca40fa67647ac85bbf04022d911d9ef5544a0ee69b",
+      "schema_sha256": "bea7d3a7f7789da31cc2f9c8eae180885cac6555dde91fdb531a4bd94dae015f",
+      "response_id": "2026-10-01T05:32:51.344773Z",
+      "model": "qwen3.5:9b",
+      "text": "{\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"category\": \"research\",\n      \"statement\": \"I designed the survey instrument and led the analysis described in the paper.\",\n      \"attribution\": \"student\",\n      \"presence\": \"reported_present\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ],\n      \"duplicate_of\": null\n    },\n    {\n      \"id\": \"c2\",\n      \"category\": \"publication\",\n      \"statement\": \"The journal reports that our article completed external peer review and was accepted.\",\n      \"attribution\": \"team\",\n      \"presence\": \"reported_present\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ],\n      \"duplicate_of\": null\n    }\n  ],\n  \"academics\": [],\n  \"judgments\": [\n    {\n      \"id\": \"j1\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"ownership\",\n      \"label\": \"led\",\n      \"rationale\": \"The student explicitly states they 'designed' the instrument and 'led' the analysis, indicating explicit direction or independent ownership of these specific tasks.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j2\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"depth\",\n      \"label\": \"designed\",\n      \"rationale\": \"The student explicitly states they 'designed the survey instrument', which implies making design choices or adapting methods to constraints.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j3\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"depth\",\n      \"label\": \"investigated\",\n      \"rationale\": \"The student states they 'led the analysis', which implies investigating a question through an explicit method and analysis.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j4\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"evaluation\",\n      \"label\": \"described\",\n      \"rationale\": \"The text mentions 'analysis described in the paper', implying a concrete test, review, or assessment method was stated.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j5\",\n      \"claim_id\": \"c2\",\n      \"dimension\": \"evaluation\",\n      \"label\": \"externally_reviewed\",\n      \"rationale\": \"The text explicitly states the article 'completed external peer review'.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j6\",\n      \"claim_id\": \"c2\",\n      \"dimension\": \"impact\",\n      \"label\": \"reported\",\n      \"rationale\": \"The text states the article 'was accepted', which is a concrete outcome reported without a specific measurement method.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j7\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"impact\",\n      \"label\": \"unknown\",\n      \"rationale\": \"No specific result or outcome of the analysis or survey design is stated in the provided text.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j8\",\n      \"claim_id\": \"c2\",\n      \"dimension\": \"ownership\",\n      \"label\": \"shared\",\n      \"rationale\": \"The statement 'our article' indicates collaborative work where the student is a contributor, but specific individual ownership of the publication itself is not explicitly detailed beyond being part of the team.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j9\",\n      \"claim_id\": \"c2\",\n      \"dimension\": \"depth\",\n      \"label\": \"unknown\",\n      \"rationale\": \"The text describes the publication status and individual contributions to specific tasks (design, analysis) but does not describe the depth of work performed on the publication as a whole entity.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j10\",\n      \"claim_id\": \"c2\",\n      \"dimension\": \"impact\",\n      \"label\": \"unknown\",\n      \"rationale\": \"No specific result or outcome of the publication is stated beyond acceptance.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    }\n  ],\n  \"competencies\": [\n    {\n      \"id\": \"s1\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": \"qualitative_research\",\n      \"observed_skill\": \"survey_instrument_design_and_analysis_leadership\",\n      \"rationale\": \"The student explicitly states they 'designed the survey instrument' and 'led the analysis'. Designing a survey instrument is a demonstrated workflow/survey-instrument design skill. Leading the analysis of survey data supports qualitative_research (systematic collection, coding, comparison, or interpretation of nonnumeric evidence).\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": null,\n      \"observed_skill\": \"survey_instrument_design_and_analysis_leadership\",\n      \"rationale\": \"The student explicitly states they 'designed the survey instrument' and 'led the analysis'. This represents a positive null-ID skill (workflow/survey-instrument design) when no specific catalog node fits perfectly for the exact combination of design and leadership in this context, or if the taxonomy is sparse regarding this specific mix.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    }\n  ],\n  \"contexts\": [\n    {\n      \"id\": \"t1\",\n      \"claim_id\": \"c1\",\n      \"kind\": \"concept\",\n      \"label\": \"survey_instrument_design\",\n      \"rationale\": \"The student explicitly mentions 'designed the survey instrument', indicating familiarity with the concept of designing survey instruments.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"t2\",\n      \"claim_id\": \"c1\",\n      \"kind\": \"concept\",\n      \"label\": \"analysis_leadership\",\n      \"rationale\": \"The student explicitly mentions 'led the analysis', indicating familiarity with leading analytical processes.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"t3\",\n      \"claim_id\": \"c2\",\n      \"kind\": \"concept\",\n      \"label\": \"external_peer_review\",\n      \"rationale\": \"The text explicitly states the article 'completed external peer review', indicating familiarity with the concept of external peer review.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"t4\",\n      \"claim_id\": \"c2\",\n      \"kind\": \"concept\",\n      \"label\": \"article_acceptance\",\n      \"rationale\": \"The text explicitly states the article 'was accepted', indicating familiarity with the concept of article acceptance.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.\"\n        }\n      ]\n    }\n  ],\n  \"questions\": [],\n  \"unassessed\": []\n}",
+      "error": null
+    },
+    {
+      "name": "support_review",
+      "prompt_version": "support-review-v12",
+      "status": "completed",
+      "seconds": 46.57,
+      "instructions_sha256": "eb25efd593622a8fcd8bb02bd4fde4521ddb562a21f61361007028b64a13bc7e",
+      "payload_sha256": "70261dd8804a87e5546ac7f9da7da1f1e94e82fad2a5e68a9c2338b7a7c846a5",
+      "schema_sha256": "347a5fbc27fa5dac8363169edc0d34b215c7128b918cc870925046f81dd2e72d",
+      "response_id": "2026-10-01T05:33:37.9210247Z",
+      "model": "qwen3.5:9b",
+      "text": "{\n  \"checks\": [\n    {\n      \"target_id\": \"c1\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The claim explicitly states the student 'designed the survey instrument' and 'led the analysis'. The citation contains this exact text. Attribution to 'student' is supported by the first-person 'I'. Category 'research' is appropriate for a paper/article context.\"\n    },\n    {\n      \"target_id\": \"c2\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The claim explicitly states the journal reports external peer review and acceptance. The citation contains this exact text. Attribution to 'team' is appropriate for 'our article'. Category 'publication' is correct.\"\n    },\n    {\n      \"target_id\": \"j1\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'led' is supported by the explicit phrase 'I ... led the analysis'. The rationale correctly identifies this as explicit direction/ownership. The citation supports the full statement.\"\n    },\n    {\n      \"target_id\": \"j4\",\n      \"verdict\": \"unsupported\",\n      \"explanation\": \"The label 'described' implies a concrete test, review, or assessment method is stated. The text only says 'analysis described in the paper', which refers to the existence of an analysis section, not necessarily a specific evaluation method (like cross-validation, statistical test, etc.) being detailed. Mere mention of 'analysis' does not satisfy the requirement for a concrete method statement.\"\n    },\n    {\n      \"target_id\": \"j5\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'externally_reviewed' is directly supported by the phrase 'completed external peer review'. The rationale accurately reflects the explicit text.\"\n    },\n    {\n      \"target_id\": \"j7\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'unknown' is appropriate because the text mentions designing an instrument and leading analysis but does not state any specific outcome, result, or impact of that work. The rationale correctly notes the absence of stated results.\"\n    },\n    {\n      \"target_id\": \"j8\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'unknown' is correct because publication metadata (journal report) does not establish individual ownership; that requires explicit attribution like 'I designed'. The rationale correctly identifies this limitation.\"\n    },\n    {\n      \"target_id\": \"j9\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'unknown' is appropriate. While specific tasks (design, analysis) are mentioned, the text does not describe the *depth* of work performed on the publication as a whole entity (e.g., complexity, innovation, difficulty). The rationale correctly distinguishes between task mention and depth description.\"\n    },\n    {\n      \"target_id\": \"unassessed_c1_depth\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'unknown' is appropriate for a dimension the model did not assess. The rationale explicitly states this reason, which aligns with the instruction to mark unassessed dimensions appropriately.\"\n    },\n    {\n      \"target_id\": \"unassessed_c2_impact\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The label 'unknown' is appropriate for a dimension the model did not assess. The rationale explicitly states this reason, which aligns with the instruction to mark unassessed dimensions appropriately.\"\n    },\n    {\n      \"target_id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The competency 'qualitative_research' is supported by 'designed the survey instrument' and 'led the analysis'. Designing surveys and leading their analysis constitutes systematic collection/interpretation of nonnumeric evidence. The rationale correctly maps these actions to the competency definition.\"\n    },\n    {\n      \"target_id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The null-ID skill is supported as a positive demonstration of 'survey_instrument_design_and_analysis_leadership'. The rationale correctly identifies this as a valid bounded skill when no specific catalog node fits perfectly, adhering to the rule that missing taxonomy coverage is not a reason for rejection.\"\n    },\n    {\n      \"target_id\": \"t1\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The context 'survey_instrument_design' is supported by the explicit mention of designing the instrument. The rationale correctly identifies this as recognition of the concept/tool mentioned in the text.\"\n    },\n    {\n      \"target_id\": \"t2\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The context 'analysis_leadership' is supported by the explicit mention of leading the analysis. The rationale correctly identifies this as recognition of the concept/action mentioned in the text.\"\n    },\n    {\n      \"target_id\": \"t3\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The context 'external_peer_review' is supported by the explicit mention of completing external peer review. The rationale correctly identifies this as recognition of the concept mentioned in the text.\"\n    },\n    {\n      \"target_id\": \"t4\",\n      \"verdict\": \"supported\",\n      \"explanation\": \"The context 'article_acceptance' is supported by the explicit mention that the article was accepted. The rationale correctly identifies this as recognition of the concept mentioned in the text.\"\n    }\n  ],\n  \"duplicate_groups\": []\n}",
+      "error": null
+    }
+  ],
+  "model_output": {
+    "response_version": "understanding-v3",
+    "requires_confirmation": true,
+    "scoring_enabled": false,
+    "documents": [
+      {
+        "id": "source",
+        "text": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+      }
+    ],
+    "draft": {
+      "claims": [
+        {
+          "id": "c1",
+          "category": "research",
+          "statement": "I designed the survey instrument and led the analysis described in the paper.",
+          "attribution": "student",
+          "presence": "reported_present",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ],
+          "duplicate_of": null
+        },
+        {
+          "id": "c2",
+          "category": "publication",
+          "statement": "The journal reports that our article completed external peer review and was accepted.",
+          "attribution": "team",
+          "presence": "reported_present",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ],
+          "duplicate_of": null
+        }
+      ],
+      "academics": [],
+      "judgments": [
+        {
+          "id": "j1",
+          "claim_id": "c1",
+          "dimension": "ownership",
+          "label": "led",
+          "rationale": "The student explicitly states they 'designed' the instrument and 'led' the analysis, indicating explicit direction or independent ownership of these specific tasks.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "j4",
+          "claim_id": "c1",
+          "dimension": "evaluation",
+          "label": "unknown",
+          "rationale": "The source does not state a concrete evaluation method.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "j5",
+          "claim_id": "c2",
+          "dimension": "evaluation",
+          "label": "externally_reviewed",
+          "rationale": "The text explicitly states the article 'completed external peer review'.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "j7",
+          "claim_id": "c1",
+          "dimension": "impact",
+          "label": "unknown",
+          "rationale": "No specific result or outcome of the analysis or survey design is stated in the provided text.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "j8",
+          "claim_id": "c2",
+          "dimension": "ownership",
+          "label": "unknown",
+          "rationale": "A personal action in an organizational setting does not by itself establish collaborative ownership.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "j9",
+          "claim_id": "c2",
+          "dimension": "depth",
+          "label": "unknown",
+          "rationale": "The text describes the publication status and individual contributions to specific tasks (design, analysis) but does not describe the depth of work performed on the publication as a whole entity.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "normalized_c1_depth",
+          "claim_id": "c1",
+          "dimension": "depth",
+          "label": "designed",
+          "rationale": "The source explicitly describes designing an instrument or proposing a revised workflow artifact.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "unassessed_c2_impact",
+          "claim_id": "c2",
+          "dimension": "impact",
+          "label": "unknown",
+          "rationale": "The model did not assess this dimension.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        }
+      ],
+      "competencies": [
+        {
+          "id": "s1",
+          "claim_id": "c1",
+          "competency_id": "qualitative_research",
+          "observed_skill": "survey_instrument_design_and_analysis_leadership",
+          "rationale": "The student explicitly states they 'designed the survey instrument' and 'led the analysis'. Designing a survey instrument is a demonstrated workflow/survey-instrument design skill. Leading the analysis of survey data supports qualitative_research (systematic collection, coding, comparison, or interpretation of nonnumeric evidence).",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "claim_id": "c1",
+          "competency_id": null,
+          "observed_skill": "Designed a survey instrument",
+          "rationale": "The source explicitly describes survey-instrument design; no catalog node is suitable.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "id": "t1",
+          "claim_id": "c1",
+          "kind": "concept",
+          "label": "survey_instrument_design",
+          "rationale": "The student explicitly mentions 'designed the survey instrument', indicating familiarity with the concept of designing survey instruments.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "t2",
+          "claim_id": "c1",
+          "kind": "concept",
+          "label": "analysis_leadership",
+          "rationale": "The student explicitly mentions 'led the analysis', indicating familiarity with leading analytical processes.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "t3",
+          "claim_id": "c2",
+          "kind": "concept",
+          "label": "external_peer_review",
+          "rationale": "The text explicitly states the article 'completed external peer review', indicating familiarity with the concept of external peer review.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        },
+        {
+          "id": "t4",
+          "claim_id": "c2",
+          "kind": "concept",
+          "label": "article_acceptance",
+          "rationale": "The text explicitly states the article 'was accepted', indicating familiarity with the concept of article acceptance.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper."
+            }
+          ]
+        }
+      ],
+      "questions": [],
+      "unassessed": []
+    },
+    "support_review": {
+      "checks": [
+        {
+          "target_id": "c1",
+          "verdict": "supported",
+          "explanation": "The claim explicitly states the student 'designed the survey instrument' and 'led the analysis'. The citation contains this exact text. Attribution to 'student' is supported by the first-person 'I'. Category 'research' is appropriate for a paper/article context."
+        },
+        {
+          "target_id": "c2",
+          "verdict": "supported",
+          "explanation": "The claim explicitly states the journal reports external peer review and acceptance. The citation contains this exact text. Attribution to 'team' is appropriate for 'our article'. Category 'publication' is correct."
+        },
+        {
+          "target_id": "j1",
+          "verdict": "supported",
+          "explanation": "The label 'led' is supported by the explicit phrase 'I ... led the analysis'. The rationale correctly identifies this as explicit direction/ownership. The citation supports the full statement."
+        },
+        {
+          "target_id": "j4",
+          "verdict": "unsupported",
+          "explanation": "The label 'described' implies a concrete test, review, or assessment method is stated. The text only says 'analysis described in the paper', which refers to the existence of an analysis section, not necessarily a specific evaluation method (like cross-validation, statistical test, etc.) being detailed. Mere mention of 'analysis' does not satisfy the requirement for a concrete method statement."
+        },
+        {
+          "target_id": "j5",
+          "verdict": "supported",
+          "explanation": "The label 'externally_reviewed' is directly supported by the phrase 'completed external peer review'. The rationale accurately reflects the explicit text."
+        },
+        {
+          "target_id": "j7",
+          "verdict": "supported",
+          "explanation": "The label 'unknown' is appropriate because the text mentions designing an instrument and leading analysis but does not state any specific outcome, result, or impact of that work. The rationale correctly notes the absence of stated results."
+        },
+        {
+          "target_id": "j8",
+          "verdict": "supported",
+          "explanation": "The label 'unknown' is correct because publication metadata (journal report) does not establish individual ownership; that requires explicit attribution like 'I designed'. The rationale correctly identifies this limitation."
+        },
+        {
+          "target_id": "j9",
+          "verdict": "supported",
+          "explanation": "The label 'unknown' is appropriate. While specific tasks (design, analysis) are mentioned, the text does not describe the *depth* of work performed on the publication as a whole entity (e.g., complexity, innovation, difficulty). The rationale correctly distinguishes between task mention and depth description."
+        },
+        {
+          "target_id": "unassessed_c2_impact",
+          "verdict": "supported",
+          "explanation": "The label 'unknown' is appropriate for a dimension the model did not assess. The rationale explicitly states this reason, which aligns with the instruction to mark unassessed dimensions appropriately."
+        },
+        {
+          "target_id": "s1",
+          "verdict": "unsupported",
+          "explanation": "qualitative_research requires explicit domain-specific evidence; an unrelated activity, generic service, comparison, metric, or tool context is not enough."
+        },
+        {
+          "target_id": "s2",
+          "verdict": "supported",
+          "explanation": "The null-ID skill is supported as a positive demonstration of 'survey_instrument_design_and_analysis_leadership'. The rationale correctly identifies this as a valid bounded skill when no specific catalog node fits perfectly, adhering to the rule that missing taxonomy coverage is not a reason for rejection."
+        },
+        {
+          "target_id": "t1",
+          "verdict": "supported",
+          "explanation": "The context 'survey_instrument_design' is supported by the explicit mention of designing the instrument. The rationale correctly identifies this as recognition of the concept/tool mentioned in the text."
+        },
+        {
+          "target_id": "t2",
+          "verdict": "supported",
+          "explanation": "The context 'analysis_leadership' is supported by the explicit mention of leading the analysis. The rationale correctly identifies this as recognition of the concept/action mentioned in the text."
+        },
+        {
+          "target_id": "t3",
+          "verdict": "supported",
+          "explanation": "The context 'external_peer_review' is supported by the explicit mention of completing external peer review. The rationale correctly identifies this as recognition of the concept mentioned in the text."
+        },
+        {
+          "target_id": "t4",
+          "verdict": "supported",
+          "explanation": "The context 'article_acceptance' is supported by the explicit mention that the article was accepted. The rationale correctly identifies this as recognition of the concept mentioned in the text."
+        },
+        {
+          "target_id": "normalized_c1_depth",
+          "verdict": "uncertain",
+          "explanation": "This target was added by current deterministic normalization after the saved SupportReview call; replay cannot infer a review verdict."
+        }
+      ],
+      "duplicate_groups": []
+    },
+    "supported_claim_ids": [
+      "c1",
+      "c2"
+    ],
+    "supported_judgment_ids": [
+      "j1"
+    ],
+    "supported_competency_ids": [
+      "s2"
+    ],
+    "supported_context_ids": [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+    ],
+    "questions": [
+      {
+        "claim_id": "c1",
+        "question": "Can you clarify the source and your contribution?",
+        "reason": "The label 'described' implies a concrete test, review, or assessment method is stated. The text only says 'analysis described in the paper', which refers to the existence of an analysis section, not necessarily a specific evaluation method (like cross-validation, statistical test, etc.) being detailed. Mere mention of 'analysis' does not satisfy the requirement for a concrete method statement."
+      },
+      {
+        "claim_id": "c1",
+        "question": "Can you clarify the source and your contribution?",
+        "reason": "qualitative_research requires explicit domain-specific evidence; an unrelated activity, generic service, comparison, metric, or tool context is not enough."
+      },
+      {
+        "claim_id": "c2",
+        "question": "What did you personally do, what methods did you use, and how did you evaluate the result?",
+        "reason": "The source does not establish supported depth of work."
+      }
+    ],
+    "limitations": [
+      "Provisional qualitative rubric; the LLM supplies no numeric scores.",
+      "Model support review is not independent verification of achievements.",
+      "Institutions and venues have not been researched in this stage.",
+      "Student confirmation is required before configured mappings apply."
+    ],
+    "audit": {
+      "provider": "ollama-local",
+      "model": "qwen3.5:9b",
+      "completion_models": [
+        "qwen3.5:9b",
+        "qwen3.5:9b"
+      ],
+      "response_ids": [
+        "2026-10-01T05:32:51.344773Z",
+        "2026-10-01T05:33:37.9210247Z"
+      ],
+      "prompt_version": "understanding-v12+support-review-v12",
+      "prompt_sha256": "90dbf3f47f93c8e48a13736f0f165199b9ee7eb4d445fe96624058fbf9ebdb65",
+      "rubric_sha256": "57a32b95524c73e1b50257232cc40000132f839e66662608ddf72e4ece1a0c40",
+      "rubric_snapshot": {
+        "version": "qualitative-v1",
+        "provisional": true,
+        "validated_by": null,
+        "source": null,
+        "dimensions": [
+          {
+            "id": "ownership",
+            "description": "Individual contribution explicitly described in the evidence.",
+            "labels": {
+              "unknown": "Individual responsibility is not established.",
+              "assisted": "Explicitly supported another contributor or followed guided work.",
+              "shared": "Explicit individual contribution within collaborative work.",
+              "led": "Explicitly directed the work or independently owned the deliverable; a title or possessive like my thesis alone is insufficient."
+            }
+          },
+          {
+            "id": "depth",
+            "description": "Nature of the work demonstrated by the description, not prestige.",
+            "labels": {
+              "unknown": "A title, skill list, or credential alone does not describe the work.",
+              "applied": "Used established methods to implement or complete a described task.",
+              "designed": "Made and explained design choices or adapted methods to constraints.",
+              "investigated": "Investigated a question through an explicit method and analysis."
+            }
+          },
+          {
+            "id": "evaluation",
+            "description": "How the work was evaluated; no implied ordering across disciplines.",
+            "labels": {
+              "unknown": "No evaluation method is stated.",
+              "described": "A concrete test, review, or assessment method is stated.",
+              "compared": "Evaluation includes explicit baselines, alternatives, or controls.",
+              "externally_reviewed": "External assessment is explicitly stated; this remains a claim until verified."
+            }
+          },
+          {
+            "id": "impact",
+            "description": "Evidence describing results, separate from their independent verification.",
+            "labels": {
+              "unknown": "No result is stated.",
+              "reported": "A concrete outcome is reported without a measurement method.",
+              "measured": "An outcome and measurement method or comparison are stated.",
+              "adopted": "Actual use or adoption by identified users or an organization is stated."
+            }
+          }
+        ],
+        "category_guidance": {
+          "project": "Distinguish guided replication from individual design. Tool names do not establish depth. Preserve team contribution and ask about missing evaluation.",
+          "work": "Assess described responsibilities and contributions. Employer reputation and job title do not establish ownership. Do not sum overlapping durations.",
+          "research": "Unpublished research can demonstrate investigation. Evaluate methods and contribution independently of publication status; do not invent publications.",
+          "publication": "Separate paper content, authorship, and review status. Do not rank unfamiliar venues or assume arXiv entails peer review. Request metadata verification later.",
+          "coursework": "Preserve course and grade context. Enrollment alone does not establish mastery or independent implementation.",
+          "education": "Preserve every degree and original grade scale separately. No prestige adjustment or invented grade conversion. Do not infer completion from attendance dates.",
+          "activity": "Assess individual contribution in community, creative, leadership, and school activities without requiring technical work or publications.",
+          "other": "Preserve unfamiliar evidence and uncertainty. Do not force it into a known technical competency or discard it because of taxonomy coverage."
+        }
+      },
+      "taxonomy_version": "341011afa9de5f1a23aecfec3a51a27f179a6609ef59075a5a0ab99a2c19fa17",
+      "competency_catalog": {
+        "networking": "Analysis, configuration, or diagnosis of network communication, protocols, traffic, and packet behavior.",
+        "operating_systems": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "cryptography": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "statistics": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "machine_learning": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "distributed_systems": "Competency explicitly named in Build Spec section 3; definition pending human validation.",
+        "programming": "Competency explicitly named in Build Spec section 4; definition pending human validation.",
+        "security": "Analysis or implementation of controls, vulnerabilities, threats, detection, or incident response for protecting systems and information.",
+        "policy_governance": "Competency explicitly named as policy and governance in Build Spec section 4; definition pending human validation.",
+        "risk": "Competency explicitly named in Build Spec section 4; definition pending human validation.",
+        "quantitative_analysis": "Systematic use and interpretation of mathematical or quantitative methods to analyze data, uncertainty, relationships, or modeled behavior.",
+        "structural_analysis": "Application of mechanics and analytical methods to model or evaluate structural response under stated loads, combinations, or constraints.",
+        "structural_design": "Selection, sizing, or detailing of structural systems or members to satisfy stated requirements or constraints.",
+        "mechanical_design": "Creation or refinement of mechanical parts and assemblies through explicit geometry, fit, interference, material, or functional choices.",
+        "engineering_simulation": "Construction, execution, or interpretation of numerical or physics-based models used to study an engineered system.",
+        "embedded_digital_systems": "Design or integration of digital logic, sensors, firmware, or control behavior within an embedded hardware system.",
+        "qualitative_research": "Systematic collection, coding, comparison, or interpretation of nonnumeric evidence to investigate a research question.",
+        "teaching_instruction": "Planning, delivering, adapting, or evaluating instruction, tutoring, or learning activities for identified learners."
+      },
+      "source_sha256": {
+        "source": "bc24fbcc2f27f682b41af8246b175f560900ac94428983b102247d6bfc86b827"
+      },
+      "draft_response_sha256": "3c14b69699e48b6d780d60e5f6dae723db93e3af79b6344862881b8cceeda8c4",
+      "review_response_sha256": "43082d69406b4bee4e64e60c1ee88a4d423d5241906be8169e4b7f198946d974"
+    }
+  },
+  "differences_are_investigation_questions": true,
+  "differences": [
+    {
+      "field": "claims",
+      "provisional_reference": [
+        {
+          "statement": "The journal reports that our article completed external peer review and was accepted. I designed the survey instrument and led the analysis described in the paper.",
+          "category": "publication",
+          "attribution": "student",
+          "presence": "reported_present"
+        }
+      ],
+      "model_prediction": [
+        {
+          "statement": "I designed the survey instrument and led the analysis described in the paper.",
+          "category": "research",
+          "attribution": "student",
+          "presence": "reported_present"
+        },
+        {
+          "statement": "The journal reports that our article completed external peer review and was accepted.",
+          "category": "publication",
+          "attribution": "team",
+          "presence": "reported_present"
+        }
+      ],
+      "question": "Does either claim segmentation or wording exceed the source?"
+    },
+    {
+      "field": "contexts",
+      "provisional_reference": [
+        {
+          "kind": "concept",
+          "label": "External peer review"
+        },
+        {
+          "kind": "domain",
+          "label": "Journal publication"
+        }
+      ],
+      "model_prediction": [
+        {
+          "kind": "concept",
+          "label": "analysis_leadership"
+        },
+        {
+          "kind": "concept",
+          "label": "article_acceptance"
+        },
+        {
+          "kind": "concept",
+          "label": "external_peer_review"
+        },
+        {
+          "kind": "concept",
+          "label": "survey_instrument_design"
+        }
+      ],
+      "question": "Which cited tools, domains, or concepts should remain context only?"
+    },
+    {
+      "field": "demonstrated_methods",
+      "provisional_reference": [
+        "Designed a survey instrument and led the reported analysis"
+      ],
+      "model_prediction": [
+        "survey_instrument_design_and_analysis_leadership"
+      ],
+      "question": "Which performed methods are explicitly supported?"
+    },
+    {
+      "field": "competency_suggestions",
+      "provisional_reference": [
+        {
+          "competency_id": "qualitative_research",
+          "observed_skill": "Designed a survey instrument and led the reported analysis"
+        }
+      ],
+      "model_prediction": [
+        {
+          "competency_id": null,
+          "observed_skill": "survey_instrument_design_and_analysis_leadership"
+        }
+      ],
+      "question": "Which competency routes are supported without inference?"
+    },
+    {
+      "field": "judgments",
+      "provisional_reference": {
+        "depth": [
+          "designed"
+        ],
+        "evaluation": [
+          "externally_reviewed"
+        ],
+        "ownership": [
+          "led"
+        ]
+      },
+      "model_prediction": {
+        "ownership": [
+          "led"
+        ]
+      },
+      "question": "Which ownership, depth, evaluation, or impact labels does the source support?"
+    },
+    {
+      "field": "questions",
+      "provisional_reference": [],
+      "model_prediction": [
+        "Can you clarify the source and your contribution?",
+        "Can you clarify the source and your contribution?",
+        "What did you personally do, what methods did you use, and how did you evaluate the result?"
+      ],
+      "question": "Which clarification questions are still needed?"
+    }
+  ],
+  "human_review_status": "adjudicated",
+  "human_final_label": null,
+  "dataset_split": "unassigned",
+  "replay": {
+    "kind": "saved-output-deterministic-policy-replay",
+    "model_called": false,
+    "source_receipt_run": "qwen35-9b-stage5-dev-v12-affected-20260930",
+    "source_prompt_version": "understanding-v12+support-review-v12",
+    "human_labels_used_by_pipeline": false,
+    "source_receipt": "qa/stage5-dev-qwen-v12-affected/hr-stage4b-research-peer-reviewed-explicit.json"
+  }
+}

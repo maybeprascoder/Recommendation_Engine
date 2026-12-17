@@ -1,0 +1,23 @@
+{
+  "schema_version": "experimental-sft-run-v1",
+  "run_id": "stage6-qwen35-27b-baseline-v1",
+  "experimental_only": true,
+  "production_promotion_allowed": false,
+  "evaluation_v1_allowed": false,
+  "evaluation_v2_allowed": false,
+  "dataset_manifest_sha256": "f0c70aac2c925d347c3442206bd4775c463ef4dbf66d2f54633cf165b6ba3ca1",
+  "export_index_sha256": "bf841dfeb233ed5e1fb926042d6f532d41f16e885760d4673322929057258637",
+  "model_repository": "Qwen/Qwen3.5-27B",
+  "model_revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+  "method": "baseline-only",
+  "quantization": "nf4-double-bf16",
+  "seed": 16026,
+  "max_sequence_tokens": 8192,
+  "max_new_tokens": 4096,
+  "decoding": "greedy",
+  "cloud_provider": "gcp",
+  "preferred_machine_type": "a2-ultragpu-1g",
+  "gpu": "NVIDIA A100 80 GB",
+  "zone": null,
+  "max_runtime_minutes": 120
+}

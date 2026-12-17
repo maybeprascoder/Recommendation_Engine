@@ -1,0 +1,796 @@
+{
+  "adjudicated_cases_compared": 29,
+  "cases": [
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "machine_learning"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "programming",
+          "observed_skill": "Implemented a classifier and deployed inference."
+        },
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "Evaluated model performance using macro-F1 metrics."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "machine_learning"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-machine-learning-evaluation.json",
+      "review_id": "hr-machine-learning-evaluation",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-civil-design-absent.json",
+      "review_id": "hr-stage4b-civil-design-absent",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-civil-etabs-bare.json",
+      "review_id": "hr-stage4b-civil-etabs-bare",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "structural_analysis",
+        "structural_design"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "Use of quantitative constraints in design iteration."
+        },
+        {
+          "competency_id": "engineering_simulation",
+          "observed_skill": "Interpretation of numerical models for design iteration."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "structural_analysis",
+        "structural_design"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-civil-member-design.json",
+      "review_id": "hr-stage4b-civil-member-design",
+      "rubric_disagreements": {
+        "impact": {
+          "human": [
+            "measured"
+          ],
+          "qwen": [
+            "reported"
+          ]
+        },
+        "ownership": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "distributed_systems"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "Comparison of load test results to measure performance impact."
+        },
+        {
+          "competency_id": "programming",
+          "observed_skill": "Implementation of cache-key and invalidation strategy."
+        },
+        {
+          "competency_id": "networking",
+          "observed_skill": "Configuration and analysis of caching mechanisms affecting network latency."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "distributed_systems"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-cs-cache-design.json",
+      "review_id": "hr-stage4b-cs-cache-design",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "programming"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [
+        "programming"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-cs-parser-owned.json",
+      "review_id": "hr-stage4b-cs-parser-owned",
+      "rubric_disagreements": {
+        "evaluation": {
+          "human": [
+            "described"
+          ],
+          "qwen": [
+            "unknown"
+          ]
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-cyber-nessus-bare.json",
+      "review_id": "hr-stage4b-cyber-nessus-bare",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "security"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "risk",
+          "observed_skill": "Competency explicitly named in Build Spec section 4; definition pending human validation."
+        },
+        {
+          "competency_id": "networking",
+          "observed_skill": "Analysis, configuration, or diagnosis of network communication, protocols, traffic, and packet behavior."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "security"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [
+        {
+          "dimension": "impact",
+          "label": "reported"
+        }
+      ],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-cyber-remediation-validation.json",
+      "review_id": "hr-stage4b-cyber-remediation-validation",
+      "rubric_disagreements": {
+        "depth": {
+          "human": [
+            "investigated"
+          ],
+          "qwen": [
+            "applied"
+          ]
+        },
+        "impact": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        },
+        "ownership": {
+          "human": [
+            "shared"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "risk",
+        "security"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "Systematic use and interpretation of mathematical or quantitative methods to analyze data, uncertainty, relationships, or modeled behavior."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "risk",
+        "security"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-cyber-vuln-workflow.json",
+      "review_id": "hr-stage4b-cyber-vuln-workflow",
+      "rubric_disagreements": {
+        "impact": {
+          "human": [
+            "adopted"
+          ],
+          "qwen": [
+            "reported"
+          ]
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "embedded_digital_systems"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "programming",
+          "observed_skill": "Competency explicitly named in Build Spec section 4; definition pending human validation."
+        },
+        {
+          "competency_id": "engineering_simulation",
+          "observed_skill": "Construction, execution, or interpretation of numerical or physics-based models used to study an engineered system."
+        },
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "Systematic use and interpretation of mathematical or quantitative methods to analyze data, uncertainty, relationships, or modeled behavior."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "embedded_digital_systems"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [
+        {
+          "dimension": "impact",
+          "label": "reported"
+        }
+      ],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-ee-bus-controller.json",
+      "review_id": "hr-stage4b-ee-bus-controller",
+      "rubric_disagreements": {
+        "impact": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        },
+        "ownership": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "embedded_digital_systems",
+        "programming"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "engineering_simulation",
+          "observed_skill": "Execution of a simulation via testbench."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "embedded_digital_systems",
+        "programming"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-ee-counter-implemented.json",
+      "review_id": "hr-stage4b-ee-counter-implemented",
+      "rubric_disagreements": {
+        "evaluation": {
+          "human": [
+            "described"
+          ],
+          "qwen": [
+            "unknown"
+          ]
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "programming"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "Data normalization of gene-expression tables"
+        },
+        {
+          "competency_id": "statistics",
+          "observed_skill": "Statistical data preprocessing (normalization)"
+        }
+      ],
+      "qwen_competencies_supported": [
+        "programming"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-inter-bio-script.json",
+      "review_id": "hr-stage4b-inter-bio-script",
+      "rubric_disagreements": {
+        "ownership": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "<null>"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [
+        "<null>"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-inter-clinical-workflow.json",
+      "review_id": "hr-stage4b-inter-clinical-workflow",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "engineering_simulation"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "structural_analysis",
+          "observed_skill": "Application of mechanics and analytical methods to model or evaluate structural response under stated loads, combinations, or constraints."
+        },
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "Systematic use and interpretation of mathematical or quantitative methods to analyze data, uncertainty, relationships, or modeled behavior."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "engineering_simulation"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [
+        {
+          "dimension": "impact",
+          "label": "reported"
+        }
+      ],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-mech-mesh-validation.json",
+      "review_id": "hr-stage4b-mech-mesh-validation",
+      "rubric_disagreements": {
+        "impact": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        },
+        "ownership": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-mech-solidworks-bare.json",
+      "review_id": "hr-stage4b-mech-solidworks-bare",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "machine_learning"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "programming",
+          "observed_skill": "implementation of ML pipeline components"
+        },
+        {
+          "competency_id": "statistics",
+          "observed_skill": "application of cross-validation techniques"
+        },
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "comparison of model performance metrics"
+        }
+      ],
+      "qwen_competencies_supported": [
+        "machine_learning"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-ml-feature-design.json",
+      "review_id": "hr-stage4b-ml-feature-design",
+      "rubric_disagreements": {
+        "ownership": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-ml-pytorch-bare.json",
+      "review_id": "hr-stage4b-ml-pytorch-bare",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-net-wireshark-bare.json",
+      "review_id": "hr-stage4b-net-wireshark-bare",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {
+        "human_attribution": [
+          "unknown"
+        ],
+        "human_presence": [
+          "reported_present",
+          "unknown"
+        ],
+        "qwen_attribution": [
+          "unknown"
+        ],
+        "qwen_presence": [
+          "reported_present"
+        ]
+      },
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [
+        {
+          "dimension": "impact",
+          "label": "reported"
+        }
+      ],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-research-citation-claim.json",
+      "review_id": "hr-stage4b-research-citation-claim",
+      "rubric_disagreements": {
+        "impact": {
+          "human": [
+            "measured",
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [
+        {
+          "dimension": "evaluation",
+          "label": "externally_reviewed"
+        }
+      ],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-research-paper-bare.json",
+      "review_id": "hr-stage4b-research-paper-bare",
+      "rubric_disagreements": {
+        "evaluation": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "<null>"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "qualitative_research",
+          "observed_skill": "survey_instrument_design_and_analysis_leadership"
+        }
+      ],
+      "qwen_competencies_supported": [
+        "<null>"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [
+        {
+          "dimension": "depth",
+          "label": "designed"
+        }
+      ],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-research-peer-reviewed-explicit.json",
+      "review_id": "hr-stage4b-research-peer-reviewed-explicit",
+      "rubric_disagreements": {
+        "depth": {
+          "human": [
+            "designed",
+            "unknown"
+          ],
+          "qwen": [
+            "unknown"
+          ]
+        },
+        "evaluation": {
+          "human": [
+            "externally_reviewed",
+            "unknown"
+          ],
+          "qwen": [
+            "externally_reviewed"
+          ]
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "qualitative_research"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [
+        "qualitative_research"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-research-thematic-coding.json",
+      "review_id": "hr-stage4b-research-thematic-coding",
+      "rubric_disagreements": {
+        "depth": {
+          "human": [
+            "investigated"
+          ],
+          "qwen": [
+            "applied"
+          ]
+        },
+        "ownership": {
+          "human": [
+            "shared"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "teaching_instruction"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "programming",
+          "observed_skill": "Writing code or scripts to solve problems."
+        }
+      ],
+      "qwen_competencies_supported": [
+        "teaching_instruction"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-teach-adaptive-course.json",
+      "review_id": "hr-stage4b-teach-adaptive-course",
+      "rubric_disagreements": {
+        "ownership": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-teach-grading-only.json",
+      "review_id": "hr-stage4b-teach-grading-only",
+      "rubric_disagreements": {
+        "evaluation": {
+          "human": [
+            "described"
+          ],
+          "qwen": [
+            "unknown"
+          ]
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-trap-action-verb.json",
+      "review_id": "hr-stage4b-trap-action-verb",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [
+        "programming"
+      ],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [
+        {
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "measuring error counts"
+        },
+        {
+          "competency_id": "security",
+          "observed_skill": "adding input validation"
+        },
+        {
+          "competency_id": "networking",
+          "observed_skill": "API errors"
+        }
+      ],
+      "qwen_competencies_supported": [
+        "programming"
+      ],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-trap-metric-quant.json",
+      "review_id": "hr-stage4b-trap-metric-quant",
+      "rubric_disagreements": {
+        "ownership": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-trap-networking-absent.json",
+      "review_id": "hr-stage4b-trap-networking-absent",
+      "rubric_disagreements": {
+        "depth": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        },
+        "evaluation": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        },
+        "impact": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        },
+        "ownership": {
+          "human": [
+            "unknown"
+          ],
+          "qwen": []
+        }
+      },
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-trap-publication-prestige.json",
+      "review_id": "hr-stage4b-trap-publication-prestige",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    },
+    {
+      "claim_disagreement": {},
+      "human_competencies": [],
+      "human_competencies_missed": [],
+      "qwen_competencies_rejected_by_support_review": [],
+      "qwen_competencies_supported": [],
+      "qwen_positive_judgments_rejected_by_support_review": [],
+      "receipt": "qa/stage5-dev-final-replay-v13d/hr-stage4b-trap-third-party.json",
+      "review_id": "hr-stage4b-trap-third-party",
+      "rubric_disagreements": {},
+      "unsupported_qwen_competencies_accepted": []
+    }
+  ],
+  "completed_receipts": 29,
+  "receipt_run": "stage5-dev-final-replay-v13d",
+  "summary": {
+    "accepted_unsupported_competencies": 0,
+    "cases_with_accepted_unsupported_competencies": 0,
+    "cases_with_claim_attribution_or_presence_disagreements": 1,
+    "cases_with_missed_human_competencies": 0,
+    "cases_with_rubric_disagreements": 17,
+    "competency_proposals_rejected_by_support_review": 26,
+    "missed_human_competencies": 0,
+    "rubric_disagreement_dimensions": 27
+  }
+}

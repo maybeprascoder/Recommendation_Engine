@@ -11,17 +11,20 @@ from qa.human_review_batch import (
 from qa.human_review_dataset import load_dataset
 
 
-def test_stage4c_batch_is_reference_only_and_pending():
+def test_stage4c_batch_is_reference_only_and_tracks_review_progress():
     manifest = load_review_batch(BATCH_PATH)
     records = {record.review_id: record for record in load_dataset()}
     assert 20 <= len(manifest.cases) <= 30
     assert len({case.review_id for case in manifest.cases}) == len(manifest.cases)
     assert all(
-        records[case.review_id].human_review.status == "pending"
-        for case in manifest.cases
-    )
-    assert all(
-        records[case.review_id].human_review.final_label is None
+        (
+            records[case.review_id].human_review.status == "pending"
+            and records[case.review_id].human_review.final_label is None
+        )
+        or (
+            records[case.review_id].human_review.status == "adjudicated"
+            and records[case.review_id].human_review.final_label is not None
+        )
         for case in manifest.cases
     )
     assert all(case.review_id in records for case in manifest.cases)
@@ -54,26 +57,14 @@ def test_stage4c_rejects_a_changed_canonical_record():
         validate_review_batch(manifest, changed_records)
 
 
-def test_stage4c_rejects_non_pending_selection():
+def test_stage4c_accepts_a_valid_adjudicated_selection():
     manifest = load_review_batch(BATCH_PATH)
     records = load_dataset()
-    selected_id = manifest.cases[0].review_id
-    changed = next(
-        record.model_copy(
-            update={
-                "human_review": record.human_review.model_copy(
-                    update={"status": "adjudicated"}
-                )
-            }
-        )
-        for record in records
-        if record.review_id == selected_id
+    selected = next(
+        record for record in records if record.review_id == manifest.cases[0].review_id
     )
-    changed_records = [
-        changed if record.review_id == selected_id else record for record in records
-    ]
-    with pytest.raises(ValueError, match="Selected case is no longer pending"):
-        validate_review_batch(manifest, changed_records)
+    assert selected.human_review.status == "adjudicated"
+    validate_review_batch(manifest, records)
 
 
 def test_stage4c_rejects_an_unknown_review_id():

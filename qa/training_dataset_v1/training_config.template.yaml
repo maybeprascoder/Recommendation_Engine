@@ -1,0 +1,44 @@
+# Design only. This is intentionally not executable or approved for training.
+schema_version: cloud-sft-config-v1
+approved_for_training: false
+dataset:
+  partition_manifest: qa/training_dataset_v1/manifest.json
+  export_index: qa/training_dataset_v1/export_index.json
+  manifest_sha256: null  # pin after label/rubric approval in a new dataset version
+  tasks: [understanding, support_review]
+model:
+  repository_id: null       # select by task-specific benchmark, not parameter count
+  revision_commit: null     # immutable upstream revision
+  tokenizer_revision: null
+  chat_template_sha256: null
+adapter:
+  method: null              # lora or qlora after cloud memory/compatibility check
+  target_modules: null      # inspect the selected architecture first
+  rank: null
+  alpha: null
+  dropout: null
+quantization:
+  load_in_4bit: null        # only for a compatible QLoRA candidate
+  compute_dtype: null
+  quant_type: null
+training:
+  seed: 16026
+  max_sequence_tokens: null # measure prompt/target lengths; do not truncate citations
+  learning_rate: null
+  effective_batch_size: null
+  epochs: null
+  response_only_loss: true
+  checkpoint_interval: null
+environment:
+  container_image_digest: null
+  torch_version: null
+  transformers_version: null
+  peft_version: null
+  trl_version: null
+  bitsandbytes_version: null
+  accelerate_version: null
+  gpu_type: null
+evaluation:
+  independent_benchmark: qa/evaluation_v2
+  require_benchmark_ready: true
+  metrics: [schema_validity, exact_citation_validity, unsupported_claim_rate, support_review_precision, support_review_recall]

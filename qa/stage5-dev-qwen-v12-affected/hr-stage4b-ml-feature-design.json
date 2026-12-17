@@ -1,0 +1,469 @@
+{
+  "run_id": "qwen35-9b-stage5-dev-v12-affected-20260930",
+  "review_id": "hr-stage4b-ml-feature-design",
+  "review_domain": "machine_learning",
+  "lineage_group": "ml_pipeline_progression",
+  "source_sha256": "5225b9c3e6ad5b43345d8e982f399f9d8d5a7b367e2ecd1bf0c600e30200f196",
+  "provider": "ollama-local",
+  "model": "qwen3.5:9b",
+  "prompt_version": "understanding-v12+support-review-v12",
+  "status": "completed",
+  "failure_stage": null,
+  "error": null,
+  "seconds": 75.2,
+  "raw_calls": [
+    {
+      "name": "student_understanding",
+      "prompt_version": "understanding-v12",
+      "status": "completed",
+      "seconds": 54.17,
+      "instructions_sha256": "ba054e9e883f9475656c7f91239e6e8001ec41ae631809c78baa1b630b6c72e4",
+      "payload_sha256": "e58dd2745d4750dc61df32a7bb720218640045297ce5c2b6ec0dd46e3c7d8874",
+      "schema_sha256": "406f0c7157ba08399393c274f839adb559f14d800d98283c4d90654b26807caa",
+      "response_id": "2026-10-01T05:29:47.9844546Z",
+      "model": "qwen3.5:9b",
+      "text": "{\n  \"claims\": [\n    {\n      \"id\": \"c1\",\n      \"category\": \"project\",\n      \"statement\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\",\n      \"attribution\": \"student\",\n      \"presence\": \"reported_present\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ],\n      \"duplicate_of\": null\n    }\n  ],\n  \"academics\": [],\n  \"judgments\": [\n    {\n      \"id\": \"j1\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"ownership\",\n      \"label\": \"led\",\n      \"rationale\": \"The student explicitly states 'I designed', indicating individual ownership of the feature pipeline design.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j2\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"depth\",\n      \"label\": \"designed\",\n      \"rationale\": \"The student explicitly states 'I designed a feature pipeline' and selected specific methods ('stratified cross-validation', 'logistic regression with gradient boosting'), indicating design choices rather than just application.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j3\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"evaluation\",\n      \"label\": \"compared\",\n      \"rationale\": \"The student explicitly states they 'compared logistic regression with gradient boosting', which constitutes an evaluation method involving baselines/alternatives.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"j4\",\n      \"claim_id\": \"c1\",\n      \"dimension\": \"impact\",\n      \"label\": \"unknown\",\n      \"rationale\": \"The text describes the methods used (design, validation strategy, comparison) but does not state any concrete outcome, result, or measurement of performance.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ]\n    }\n  ],\n  \"competencies\": [\n    {\n      \"id\": \"s1\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": \"machine_learning\",\n      \"observed_skill\": \"feature engineering and model comparison\",\n      \"rationale\": \"The student designed a feature pipeline, used stratified cross-validation (a standard ML technique), and compared specific machine learning models (logistic regression, gradient boosting). This explicitly demonstrates machine learning competency.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"s2\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": \"programming\",\n      \"observed_skill\": \"implementation of ML pipeline components\",\n      \"rationale\": \"Designing a feature pipeline and implementing model comparison (logistic regression vs gradient boosting) implies the writing of code to execute these tasks, supporting programming competency.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"s3\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": \"statistics\",\n      \"observed_skill\": \"application of cross-validation techniques\",\n      \"rationale\": \"The use of 'stratified cross-validation' is a specific statistical method for evaluating model performance, demonstrating statistics competency.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"s4\",\n      \"claim_id\": \"c1\",\n      \"competency_id\": \"quantitative_analysis\",\n      \"observed_skill\": \"comparison of model performance metrics\",\n      \"rationale\": \"Comparing two distinct models (logistic regression vs gradient boosting) inherently involves quantitative analysis of their outputs or performance metrics to make a comparison.\",\n      \"citations\": [\n        {\n          \"document_id\": \"source\",\n          \"quote\": \"I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.\"\n        }\n      ]\n    }\n  ],\n  \"contexts\": [],\n  \"questions\": [\n    {\n      \"claim_id\": \"c1\",\n      \"question\": \"What were the specific results or metrics from comparing the logistic regression and gradient boosting models?\",\n      \"reason\": \"The impact dimension is currently 'unknown'. Clarifying whether one model outperformed the other, by what margin, or if a specific threshold was met would resolve this uncertainty.\"\n    }\n  ],\n  \"unassessed\": []\n}",
+      "error": null
+    },
+    {
+      "name": "support_review",
+      "prompt_version": "support-review-v12",
+      "status": "completed",
+      "seconds": 21.02,
+      "instructions_sha256": "eb25efd593622a8fcd8bb02bd4fde4521ddb562a21f61361007028b64a13bc7e",
+      "payload_sha256": "270e6c4dbe89e19be39a97264ffb339f25697ef9e0e2cb7449c43cce1dcd5229",
+      "schema_sha256": "347a5fbc27fa5dac8363169edc0d34b215c7128b918cc870925046f81dd2e72d",
+      "response_id": "2026-10-01T05:30:09.0108853Z",
+      "model": "qwen3.5:9b",
+      "text": "{\"checks\":[{\"target_id\":\"c1\",\"verdict\":\"supported\",\"explanation\":\"The claim accurately reflects the source text, which explicitly states the student designed a pipeline, used cross-validation, and compared models. The category 'project' is appropriate for this described work.\"},{\"target_id\":\"j1\",\"verdict\":\"uncertain\",\"explanation\":\"The label 'unknown' for ownership is inappropriate because the source uses first-person singular ('I designed', 'I used'), which explicitly establishes individual responsibility rather than shared or assisted work. Ownership should be marked as 'shared' only if collaboration is described, but here the text asserts individual action.\"},{\"target_id\":\"j2\",\"verdict\":\"supported\",\"explanation\":\"The label 'designed' is supported by the explicit phrase 'I designed a feature pipeline' and the selection of specific methods like stratified cross-validation, indicating design choices rather than mere application.\"},{\"target_id\":\"j3\",\"verdict\":\"supported\",\"explanation\":\"The label 'compared' is supported by the explicit statement 'compared logistic regression with gradient boosting', which constitutes an evaluation method involving baselines or alternatives.\"},{\"target_id\":\"j4\",\"verdict\":\"supported\",\"explanation\":\"The label 'unknown' for impact is correct because the source text describes methods and actions but does not state any concrete outcome, result, measurement, or performance metric.\"},{\"target_id\":\"s1\",\"verdict\":\"supported\",\"explanation\":\"The competency 'machine_learning' is supported by the explicit description of designing a feature pipeline, using stratified cross-validation, and comparing specific ML models (logistic regression, gradient boosting). These are core machine learning activities.\"},{\"target_id\":\"s2\",\"verdict\":\"unsupported\",\"explanation\":\"The claim that this supports 'programming' is unsupported. The source text describes design and comparison actions but does not explicitly state that code was written or an artifact was constructed. Per instructions, tool usage without a described method belongs only in context; explicit code writing is required to support programming competency.\"},{\"target_id\":\"s3\",\"verdict\":\"supported\",\"explanation\":\"The competency 'statistics' is supported by the explicit mention of using 'stratified cross-validation', which is a specific statistical method for evaluating model performance, assuming the student implemented it rather than just naming it.\"},{\"target_id\":\"s4\",\"verdict\":\"unsupported\",\"explanation\":\"The claim that comparing models supports 'quantitative_analysis' is unsupported. The source text states a comparison was made but does not describe an explicit quantitative method beyond measuring or comparing values. Per instructions, a comparison alone does not support quantitative analysis; an explicit quantitative method must be described.\"}],\"duplicate_groups\":[]}",
+      "error": null
+    }
+  ],
+  "model_output": {
+    "response_version": "understanding-v3",
+    "requires_confirmation": true,
+    "scoring_enabled": false,
+    "documents": [
+      {
+        "id": "source",
+        "text": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+      }
+    ],
+    "draft": {
+      "claims": [
+        {
+          "id": "c1",
+          "category": "project",
+          "statement": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds.",
+          "attribution": "student",
+          "presence": "reported_present",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ],
+          "duplicate_of": null
+        }
+      ],
+      "academics": [],
+      "judgments": [
+        {
+          "id": "j1",
+          "claim_id": "c1",
+          "dimension": "ownership",
+          "label": "unknown",
+          "rationale": "The source does not explicitly establish direction or independent ownership.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ]
+        },
+        {
+          "id": "j2",
+          "claim_id": "c1",
+          "dimension": "depth",
+          "label": "designed",
+          "rationale": "The student explicitly states 'I designed a feature pipeline' and selected specific methods ('stratified cross-validation', 'logistic regression with gradient boosting'), indicating design choices rather than just application.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ]
+        },
+        {
+          "id": "j3",
+          "claim_id": "c1",
+          "dimension": "evaluation",
+          "label": "compared",
+          "rationale": "The student explicitly states they 'compared logistic regression with gradient boosting', which constitutes an evaluation method involving baselines/alternatives.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ]
+        },
+        {
+          "id": "j4",
+          "claim_id": "c1",
+          "dimension": "impact",
+          "label": "unknown",
+          "rationale": "The text describes the methods used (design, validation strategy, comparison) but does not state any concrete outcome, result, or measurement of performance.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ]
+        }
+      ],
+      "competencies": [
+        {
+          "id": "s1",
+          "claim_id": "c1",
+          "competency_id": "machine_learning",
+          "observed_skill": "feature engineering and model comparison",
+          "rationale": "The student designed a feature pipeline, used stratified cross-validation (a standard ML technique), and compared specific machine learning models (logistic regression, gradient boosting). This explicitly demonstrates machine learning competency.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "claim_id": "c1",
+          "competency_id": "programming",
+          "observed_skill": "implementation of ML pipeline components",
+          "rationale": "Designing a feature pipeline and implementing model comparison (logistic regression vs gradient boosting) implies the writing of code to execute these tasks, supporting programming competency.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "claim_id": "c1",
+          "competency_id": "statistics",
+          "observed_skill": "application of cross-validation techniques",
+          "rationale": "The use of 'stratified cross-validation' is a specific statistical method for evaluating model performance, demonstrating statistics competency.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "claim_id": "c1",
+          "competency_id": "quantitative_analysis",
+          "observed_skill": "comparison of model performance metrics",
+          "rationale": "Comparing two distinct models (logistic regression vs gradient boosting) inherently involves quantitative analysis of their outputs or performance metrics to make a comparison.",
+          "citations": [
+            {
+              "document_id": "source",
+              "quote": "I designed a feature pipeline for fraud detection, used stratified cross-validation, and compared logistic regression with gradient boosting on the same folds."
+            }
+          ]
+        }
+      ],
+      "contexts": [],
+      "questions": [
+        {
+          "claim_id": "c1",
+          "question": "What were the specific results or metrics from comparing the logistic regression and gradient boosting models?",
+          "reason": "The impact dimension is currently 'unknown'. Clarifying whether one model outperformed the other, by what margin, or if a specific threshold was met would resolve this uncertainty."
+        }
+      ],
+      "unassessed": []
+    },
+    "support_review": {
+      "checks": [
+        {
+          "target_id": "c1",
+          "verdict": "supported",
+          "explanation": "The claim accurately reflects the source text, which explicitly states the student designed a pipeline, used cross-validation, and compared models. The category 'project' is appropriate for this described work."
+        },
+        {
+          "target_id": "j1",
+          "verdict": "uncertain",
+          "explanation": "The label 'unknown' for ownership is inappropriate because the source uses first-person singular ('I designed', 'I used'), which explicitly establishes individual responsibility rather than shared or assisted work. Ownership should be marked as 'shared' only if collaboration is described, but here the text asserts individual action."
+        },
+        {
+          "target_id": "j2",
+          "verdict": "supported",
+          "explanation": "The label 'designed' is supported by the explicit phrase 'I designed a feature pipeline' and the selection of specific methods like stratified cross-validation, indicating design choices rather than mere application."
+        },
+        {
+          "target_id": "j3",
+          "verdict": "supported",
+          "explanation": "The label 'compared' is supported by the explicit statement 'compared logistic regression with gradient boosting', which constitutes an evaluation method involving baselines or alternatives."
+        },
+        {
+          "target_id": "j4",
+          "verdict": "supported",
+          "explanation": "The label 'unknown' for impact is correct because the source text describes methods and actions but does not state any concrete outcome, result, measurement, or performance metric."
+        },
+        {
+          "target_id": "s1",
+          "verdict": "supported",
+          "explanation": "The competency 'machine_learning' is supported by the explicit description of designing a feature pipeline, using stratified cross-validation, and comparing specific ML models (logistic regression, gradient boosting). These are core machine learning activities."
+        },
+        {
+          "target_id": "s2",
+          "verdict": "unsupported",
+          "explanation": "The claim that this supports 'programming' is unsupported. The source text describes design and comparison actions but does not explicitly state that code was written or an artifact was constructed. Per instructions, tool usage without a described method belongs only in context; explicit code writing is required to support programming competency."
+        },
+        {
+          "target_id": "s3",
+          "verdict": "unsupported",
+          "explanation": "statistics requires explicit domain-specific evidence; an unrelated activity, generic service, comparison, metric, or tool context is not enough."
+        },
+        {
+          "target_id": "s4",
+          "verdict": "unsupported",
+          "explanation": "The claim that comparing models supports 'quantitative_analysis' is unsupported. The source text states a comparison was made but does not describe an explicit quantitative method beyond measuring or comparing values. Per instructions, a comparison alone does not support quantitative analysis; an explicit quantitative method must be described."
+        }
+      ],
+      "duplicate_groups": []
+    },
+    "supported_claim_ids": [
+      "c1"
+    ],
+    "supported_judgment_ids": [
+      "j2",
+      "j3"
+    ],
+    "supported_competency_ids": [
+      "s1"
+    ],
+    "supported_context_ids": [],
+    "questions": [
+      {
+        "claim_id": "c1",
+        "question": "What were the specific results or metrics from comparing the logistic regression and gradient boosting models?",
+        "reason": "The impact dimension is currently 'unknown'. Clarifying whether one model outperformed the other, by what margin, or if a specific threshold was met would resolve this uncertainty."
+      },
+      {
+        "claim_id": "c1",
+        "question": "Can you clarify the source and your contribution?",
+        "reason": "The label 'unknown' for ownership is inappropriate because the source uses first-person singular ('I designed', 'I used'), which explicitly establishes individual responsibility rather than shared or assisted work. Ownership should be marked as 'shared' only if collaboration is described, but here the text asserts individual action."
+      },
+      {
+        "claim_id": "c1",
+        "question": "Can you clarify the source and your contribution?",
+        "reason": "The claim that this supports 'programming' is unsupported. The source text describes design and comparison actions but does not explicitly state that code was written or an artifact was constructed. Per instructions, tool usage without a described method belongs only in context; explicit code writing is required to support programming competency."
+      },
+      {
+        "claim_id": "c1",
+        "question": "Can you clarify the source and your contribution?",
+        "reason": "statistics requires explicit domain-specific evidence; an unrelated activity, generic service, comparison, metric, or tool context is not enough."
+      },
+      {
+        "claim_id": "c1",
+        "question": "Can you clarify the source and your contribution?",
+        "reason": "The claim that comparing models supports 'quantitative_analysis' is unsupported. The source text states a comparison was made but does not describe an explicit quantitative method beyond measuring or comparing values. Per instructions, a comparison alone does not support quantitative analysis; an explicit quantitative method must be described."
+      }
+    ],
+    "limitations": [
+      "Provisional qualitative rubric; the LLM supplies no numeric scores.",
+      "Model support review is not independent verification of achievements.",
+      "Institutions and venues have not been researched in this stage.",
+      "Student confirmation is required before configured mappings apply."
+    ],
+    "audit": {
+      "provider": "ollama-local",
+      "model": "qwen3.5:9b",
+      "completion_models": [
+        "qwen3.5:9b",
+        "qwen3.5:9b"
+      ],
+      "response_ids": [
+        "2026-10-01T05:29:47.9844546Z",
+        "2026-10-01T05:30:09.0108853Z"
+      ],
+      "prompt_version": "understanding-v12+support-review-v12",
+      "prompt_sha256": "90dbf3f47f93c8e48a13736f0f165199b9ee7eb4d445fe96624058fbf9ebdb65",
+      "rubric_sha256": "57a32b95524c73e1b50257232cc40000132f839e66662608ddf72e4ece1a0c40",
+      "rubric_snapshot": {
+        "version": "qualitative-v1",
+        "provisional": true,
+        "validated_by": null,
+        "source": null,
+        "dimensions": [
+          {
+            "id": "ownership",
+            "description": "Individual contribution explicitly described in the evidence.",
+            "labels": {
+              "unknown": "Individual responsibility is not established.",
+              "assisted": "Explicitly supported another contributor or followed guided work.",
+              "shared": "Explicit individual contribution within collaborative work.",
+              "led": "Explicitly directed the work or independently owned the deliverable; a title or possessive like my thesis alone is insufficient."
+            }
+          },
+          {
+            "id": "depth",
+            "description": "Nature of the work demonstrated by the description, not prestige.",
+            "labels": {
+              "unknown": "A title, skill list, or credential alone does not describe the work.",
+              "applied": "Used established methods to implement or complete a described task.",
+              "designed": "Made and explained design choices or adapted methods to constraints.",
+              "investigated": "Investigated a question through an explicit method and analysis."
+            }
+          },
+          {
+            "id": "evaluation",
+            "description": "How the work was evaluated; no implied ordering across disciplines.",
+            "labels": {
+              "unknown": "No evaluation method is stated.",
+              "described": "A concrete test, review, or assessment method is stated.",
+              "compared": "Evaluation includes explicit baselines, alternatives, or controls.",
+              "externally_reviewed": "External assessment is explicitly stated; this remains a claim until verified."
+            }
+          },
+          {
+            "id": "impact",
+            "description": "Evidence describing results, separate from their independent verification.",
+            "labels": {
+              "unknown": "No result is stated.",
+              "reported": "A concrete outcome is reported without a measurement method.",
+              "measured": "An outcome and measurement method or comparison are stated.",
+              "adopted": "Actual use or adoption by identified users or an organization is stated."
+            }
+          }
+        ],
+        "category_guidance": {
+          "project": "Distinguish guided replication from individual design. Tool names do not establish depth. Preserve team contribution and ask about missing evaluation.",
+          "work": "Assess described responsibilities and contributions. Employer reputation and job title do not establish ownership. Do not sum overlapping durations.",
+          "research": "Unpublished research can demonstrate investigation. Evaluate methods and contribution independently of publication status; do not invent publications.",
+          "publication": "Separate paper content, authorship, and review status. Do not rank unfamiliar venues or assume arXiv entails peer review. Request metadata verification later.",
+          "coursework": "Preserve course and grade context. Enrollment alone does not establish mastery or independent implementation.",
+          "education": "Preserve every degree and original grade scale separately. No prestige adjustment or invented grade conversion. Do not infer completion from attendance dates.",
+          "activity": "Assess individual contribution in community, creative, leadership, and school activities without requiring technical work or publications.",
+          "other": "Preserve unfamiliar evidence and uncertainty. Do not force it into a known technical competency or discard it because of taxonomy coverage."
+        }
+      },
+      "taxonomy_version": "341011afa9de5f1a23aecfec3a51a27f179a6609ef59075a5a0ab99a2c19fa17",
+      "competency_catalog": {
+        "networking": "Analysis, configuration, or diagnosis of network communication, protocols, traffic, and packet behavior.",
+        "operating_systems": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "cryptography": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "statistics": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "machine_learning": "Competency explicitly named in Build Spec sections 3 and 4; definition pending human validation.",
+        "distributed_systems": "Competency explicitly named in Build Spec section 3; definition pending human validation.",
+        "programming": "Competency explicitly named in Build Spec section 4; definition pending human validation.",
+        "security": "Analysis or implementation of controls, vulnerabilities, threats, detection, or incident response for protecting systems and information.",
+        "policy_governance": "Competency explicitly named as policy and governance in Build Spec section 4; definition pending human validation.",
+        "risk": "Competency explicitly named in Build Spec section 4; definition pending human validation.",
+        "quantitative_analysis": "Systematic use and interpretation of mathematical or quantitative methods to analyze data, uncertainty, relationships, or modeled behavior.",
+        "structural_analysis": "Application of mechanics and analytical methods to model or evaluate structural response under stated loads, combinations, or constraints.",
+        "structural_design": "Selection, sizing, or detailing of structural systems or members to satisfy stated requirements or constraints.",
+        "mechanical_design": "Creation or refinement of mechanical parts and assemblies through explicit geometry, fit, interference, material, or functional choices.",
+        "engineering_simulation": "Construction, execution, or interpretation of numerical or physics-based models used to study an engineered system.",
+        "embedded_digital_systems": "Design or integration of digital logic, sensors, firmware, or control behavior within an embedded hardware system.",
+        "qualitative_research": "Systematic collection, coding, comparison, or interpretation of nonnumeric evidence to investigate a research question.",
+        "teaching_instruction": "Planning, delivering, adapting, or evaluating instruction, tutoring, or learning activities for identified learners."
+      },
+      "source_sha256": {
+        "source": "5225b9c3e6ad5b43345d8e982f399f9d8d5a7b367e2ecd1bf0c600e30200f196"
+      },
+      "draft_response_sha256": "bbc3828d4205b88d3fc68f65e16d95f6961ee96cdb9e9806d3fc7cf864ca18b4",
+      "review_response_sha256": "0d21f04646c798d9deb79f20a4527240a096df1cc35b4562dbff489993c54d3a"
+    }
+  },
+  "differences_are_investigation_questions": true,
+  "differences": [
+    {
+      "field": "contexts",
+      "provisional_reference": [
+        {
+          "kind": "concept",
+          "label": "Cross-validation"
+        },
+        {
+          "kind": "domain",
+          "label": "Fraud detection"
+        }
+      ],
+      "model_prediction": [],
+      "question": "Which cited tools, domains, or concepts should remain context only?"
+    },
+    {
+      "field": "demonstrated_methods",
+      "provisional_reference": [
+        "Designed and compared fraud-model pipelines",
+        "Implemented a feature and evaluation pipeline"
+      ],
+      "model_prediction": [
+        "feature engineering and model comparison"
+      ],
+      "question": "Which performed methods are explicitly supported?"
+    },
+    {
+      "field": "competency_suggestions",
+      "provisional_reference": [
+        {
+          "competency_id": "machine_learning",
+          "observed_skill": "Designed and compared fraud-model pipelines"
+        },
+        {
+          "competency_id": "programming",
+          "observed_skill": "Implemented a feature and evaluation pipeline"
+        }
+      ],
+      "model_prediction": [
+        {
+          "competency_id": "machine_learning",
+          "observed_skill": "feature engineering and model comparison"
+        }
+      ],
+      "question": "Which competency routes are supported without inference?"
+    },
+    {
+      "field": "judgments",
+      "provisional_reference": {
+        "depth": [
+          "designed"
+        ],
+        "evaluation": [
+          "compared"
+        ],
+        "ownership": [
+          "led"
+        ]
+      },
+      "model_prediction": {
+        "depth": [
+          "designed"
+        ],
+        "evaluation": [
+          "compared"
+        ]
+      },
+      "question": "Which ownership, depth, evaluation, or impact labels does the source support?"
+    },
+    {
+      "field": "questions",
+      "provisional_reference": [],
+      "model_prediction": [
+        "Can you clarify the source and your contribution?",
+        "Can you clarify the source and your contribution?",
+        "Can you clarify the source and your contribution?",
+        "Can you clarify the source and your contribution?",
+        "What were the specific results or metrics from comparing the logistic regression and gradient boosting models?"
+      ],
+      "question": "Which clarification questions are still needed?"
+    }
+  ],
+  "human_review_status": "adjudicated",
+  "human_final_label": null,
+  "dataset_split": "unassigned"
+}

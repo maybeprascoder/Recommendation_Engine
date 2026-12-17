@@ -1,0 +1,7 @@
+{
+  "schema_version": "independent-evaluation-v2",
+  "target_cases": 20,
+  "baseline_v1_manifest_sha256": "3b0ce7fd83bd85955bc88b2ececae84d2ac944fcdb9a26a6bbf9da7e52bc64f8",
+  "rubric_sha256": "476f5d0d1d967ceb82295003769e7cc762177845c3d5fb9681a294e07107d6de",
+  "case_ids": []
+}

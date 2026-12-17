@@ -44,8 +44,10 @@ def test_selection_starts_with_manifest_then_covers_remaining_cases():
     all_records = select_records(records, manifest_ids, "all")
     assert [record.review_id for record in selected] == manifest_ids
     assert len(selected) == 30
-    assert len(remaining) == 70
-    assert len(all_records) == 100
+    reserved = sum(r.leakage_control.split in {"test", "validation"} for r in records)
+    assert len(remaining) == len(records) - len(manifest_ids) - reserved
+    assert len(all_records) == len(records) - reserved
+    assert all(r.leakage_control.split == "unassigned" for r in all_records)
     assert {record.review_id for record in selected}.isdisjoint(
         record.review_id for record in remaining
     )

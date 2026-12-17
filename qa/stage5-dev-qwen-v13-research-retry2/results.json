@@ -1,0 +1,14 @@
+[
+  {
+    "review_id": "hr-stage4b-research-peer-reviewed-explicit",
+    "review_domain": "research",
+    "lineage_group": "publication_claim_progression",
+    "source_sha256": "bc24fbcc2f27f682b41af8246b175f560900ac94428983b102247d6bfc86b827",
+    "status": "structural_failure",
+    "failure_stage": "provider_student_understanding",
+    "error": "Model endpoint unavailable or timed out",
+    "seconds": 300.09,
+    "difference_fields": [],
+    "case_artifact": "hr-stage4b-research-peer-reviewed-explicit.json"
+  }
+]

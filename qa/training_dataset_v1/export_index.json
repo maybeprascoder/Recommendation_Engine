@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "train": 23,
+    "validation": 6
+  },
+  "files": {
+    "provenance.jsonl": "09e3d538c8646f0a6c9b3ca4539744331c78ca7945b2fcea7a5b942361af827d",
+    "train_support_review.jsonl": "21519de3a0fc83824b20d97ea3654ea064083de1c489d019972bbf7a2c98a4b6",
+    "train_understanding.jsonl": "6bf3e7071d7506d9f89d039ee15e0330e02a1cebec8e7a12f1bab3bfa142be97",
+    "validation_support_review.jsonl": "b6c6127db60209c1021dded1b40bdf954280caf4184d486f53bc2b16f4da47d8",
+    "validation_understanding.jsonl": "243d26b33dade606bc15944ad0a389d47c4d8a6dc60c1a97787c1938261696a9"
+  },
+  "partition_manifest_sha256": "cf4d42d82210981999ff10c31431254538f426392980665a9aafc957a28dbdc9",
+  "schema_version": "sft-export-index-v1",
+  "task_counts": {
+    "train:support_review": 23,
+    "train:understanding": 23,
+    "validation:support_review": 6,
+    "validation:understanding": 6
+  }
+}

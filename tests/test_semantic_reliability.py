@@ -86,7 +86,7 @@ def test_all_references_pass_existing_pipeline(case, taxonomy):
     validate_case(case, taxonomy)
     result = interpret(case, taxonomy)
     assert not compare(case, result)
-    assert result.audit.prompt_version == "understanding-v10+support-review-v10"
+    assert result.audit.prompt_version == "understanding-v13+support-review-v13"
 
 
 @pytest.mark.parametrize("case", SUITE.cases, ids=CASES)
@@ -317,9 +317,7 @@ def test_cyber_method_oracle_accepts_security_or_networking_but_requires_one(
     missing = result.model_copy(
         update={
             "supported_competency_ids": [
-                item
-                for item in result.supported_competency_ids
-                if item != security.id
+                item for item in result.supported_competency_ids if item != security.id
             ]
         }
     )

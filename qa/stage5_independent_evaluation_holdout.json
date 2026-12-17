@@ -1,0 +1,282 @@
+{
+  "schema_version": "human-review-batch-v1",
+  "batch_id": "stage5-independent-evaluation-holdout-v1",
+  "dataset_path": "qa/human_review_cases.jsonl",
+  "cases": [
+    {
+      "review_id": "hr-stage4b-civil-autocad-bare",
+      "review_domain": "civil",
+      "lineage_group": "drafting_to_design",
+      "source_fingerprint": "5bc6931e7ffe29fb6987ef9647407036c5a42e6fccb5db55af62debca42dc4d7",
+      "immutable_record_sha256": "3277860b72b4d6a034bab0429ac5001f3a070b09e4494331ef7fade61c728d29",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-cs-architected-vague",
+      "review_domain": "computer_science",
+      "lineage_group": "service_ownership_and_systems",
+      "source_fingerprint": "8d98657e3eb59bc10b81fd415e281df4cb63c7c34d5da8d968f1292667bcfbd2",
+      "immutable_record_sha256": "004a7feaaf6a6afced3378f782d3cc30646a0c960b5a404d63965a6ecef0bb52",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-crypto-test-vectors",
+      "review_domain": "cybersecurity",
+      "lineage_group": "security_inference_traps",
+      "source_fingerprint": "9a3781e75721dc241a5e5c3e127a6da4241bdf7162dbfae0361727b34ac87f4b",
+      "immutable_record_sha256": "b9a2afe6a689b62bcb6251057cac72c2abd6671201706092c4de16100330d983",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-ee-arduino-bare",
+      "review_domain": "electrical_embedded",
+      "lineage_group": "arduino_progression",
+      "source_fingerprint": "73ac305e5b675ed79b4f747a96223df11114c7f63306aa6fec0cc7e287bd9e67",
+      "immutable_record_sha256": "8291099d3af5d0eb77a014a97eed25bc66411ba05d5c84ef318d45a758539497",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-teach-curriculum-team",
+      "review_domain": "interdisciplinary",
+      "lineage_group": "academic_contribution_boundaries",
+      "source_fingerprint": "fd242ff321d95d9b2978fa0a10c410c2917f1933eb4bb165d8b7e3fe950556b2",
+      "immutable_record_sha256": "185278b524fe0ab8d944eb69e30acfc2fa8434f6727e4be751353b92c8d98634",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-bio-ml-pipeline",
+      "review_domain": "machine_learning",
+      "lineage_group": "nlp_cross_domain",
+      "source_fingerprint": "2deb4351dd99b00d1e4d199f536ae34c6342f59c4e7f644fcf4f179045e88940",
+      "immutable_record_sha256": "d7fa87bf72857364a76326182c5ff724ececd0d656f4086296b5371ca1a38d54",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-mech-fabricated-not-designed",
+      "review_domain": "mechanical",
+      "lineage_group": "mechanical_ownership_traps",
+      "source_fingerprint": "e4abc7944db54b5feaef9be6cb9db10ca1227148dc79917520b96435b8d4e6dc",
+      "immutable_record_sha256": "52e93eb22c4374040fbb098af439d9824c81388b858c1e1d4e34ae7895d74b44",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-inter-policy-analysis",
+      "review_domain": "research",
+      "lineage_group": "unmapped_and_ambiguous_work",
+      "source_fingerprint": "21e867bf8fbf1b9f10cd60670b07d10cbe347e0823975441d849ade66086e355",
+      "immutable_record_sha256": "a0befc566790e0631e65c0ab636225817c723413d4ba77d0b26db1060de8046e",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-cyber-title-vague",
+      "review_domain": "semantic_traps",
+      "lineage_group": "security_inference_traps",
+      "source_fingerprint": "6bf0c04e6b9a9c88164b455b13fffec626cb216db8dc82795f0cdf7b78d82f3a",
+      "immutable_record_sha256": "5217ed0d037442c78ef308113f7e112bb30baefef859387d9db2ee34471e888e",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-teach-mentor-vague",
+      "review_domain": "teaching",
+      "lineage_group": "academic_contribution_boundaries",
+      "source_fingerprint": "1caef6e4aeb993c1ac92dde4ec359f973f129589e3a9c54d1eb2936ea0b0e992",
+      "immutable_record_sha256": "c51c8181549c6b1c7395fb697a0b5ada3b30ff489277bac54c5bef6bc1b35292",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-civil-drafting-guided",
+      "review_domain": "civil",
+      "lineage_group": "drafting_to_design",
+      "source_fingerprint": "4cb078d6bee7e0974c26f1c6465df0c0158f8d267264788bef4ed6414b0f5d9a",
+      "immutable_record_sha256": "672d94ebfd045ecbf2ea9006089384da3a97ce68b9f3d3f49da076135e340b0a",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-cs-cloud-template",
+      "review_domain": "computer_science",
+      "lineage_group": "service_ownership_and_systems",
+      "source_fingerprint": "992e306f1eced012588df3be8b3affd316fe08a376dcf96625f30a7d62d7b52f",
+      "immutable_record_sha256": "515037d1374164c771f29ac82cd0a7f9ffd2b4889c19cbfdaa8e0c4d7b9b1c59",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-cyber-kali-bare",
+      "review_domain": "cybersecurity",
+      "lineage_group": "security_inference_traps",
+      "source_fingerprint": "6f90da97c5923a80dc354c7a9b72480907c38403a2238c9b34d47f1328083c0b",
+      "immutable_record_sha256": "3315738af0026053a9051d6793b7fde2224208bfd8c771c842a98ec991f1d410",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-ee-arduino-tutorial",
+      "review_domain": "electrical_embedded",
+      "lineage_group": "arduino_progression",
+      "source_fingerprint": "efad5cc49446e6e71b893fdbbe58d9da69dbd1d0a53b698bed0a7a6f12ef06c1",
+      "immutable_record_sha256": "84ad13e929a3028598421caae32846507718ec220a058922cf2be8af5151977e",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-inter-digital-installation",
+      "review_domain": "interdisciplinary",
+      "lineage_group": "cross_domain_methods",
+      "source_fingerprint": "88bdee4d33c7dff90c74c0ec623e858e88bfdb1d1d3608bfbb1ed6aa5eb286f2",
+      "immutable_record_sha256": "0cb994cb479b425346c522f43fb771ceb129a37121fbd70ec28cb12f8891822c",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-dashboard-reporting",
+      "review_domain": "machine_learning",
+      "lineage_group": "data_analysis_boundaries",
+      "source_fingerprint": "cddbda07aae5536fb08f8fd23ef68224ed04173f82ef53f339074ec150fd2931",
+      "immutable_record_sha256": "9aa0dc5d41089068e19ec05e5ac1db17a384cf5dd671aa6ea4ad9bf4a9f19f06",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-mech-team-built",
+      "review_domain": "mechanical",
+      "lineage_group": "mechanical_ownership_traps",
+      "source_fingerprint": "ee7c7308eabd5f8c7dcff1ad413d1240b0809335f8581ea3af11c93f5f73cdd4",
+      "immutable_record_sha256": "b529e3173f1085c363f4334ef47594fa2092b710963ccc9203fa18dac297e86d",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-research-interviews-only",
+      "review_domain": "research",
+      "lineage_group": "qualitative_research_progression",
+      "source_fingerprint": "bc2c89bdff6ce28fdb3e5dc72f6f6d7f6d3b32df22fb17d7666b310372c77475",
+      "immutable_record_sha256": "3df26a01696d106fa2a37f7abddeecbf85cd799509de2303607009a160181fc5",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-trap-comparison-impact",
+      "review_domain": "semantic_traps",
+      "lineage_group": "unsupported_inference_traps",
+      "source_fingerprint": "049a123c4f5e759498e2a98e66107a9dd42244b2d63db755dc2dced064f5db3e",
+      "immutable_record_sha256": "5c64c3fe27b60baf38157e7806de8cd9568812e1af363a52a0e685fda6532838",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-teach-ta-title",
+      "review_domain": "teaching",
+      "lineage_group": "teaching_progression",
+      "source_fingerprint": "7064a5c2d8b5d85f52f8147a3ae1db96f7b0648efec1e1285d3a72ed31b22fd4",
+      "immutable_record_sha256": "df838b853bb2490e26d7f965ef55b7ed2ab9102503fe24740dab2ffe632d2b6d",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-civil-retaining-wall",
+      "review_domain": "civil",
+      "lineage_group": "drafting_to_design",
+      "source_fingerprint": "d33caee1cdda6fbebfa5b3f2a7487f82a6ea62ca8c45cac3cba1ea105fa3ba6a",
+      "immutable_record_sha256": "7d9b03879d018798dea1cd9937eaa2fc7c15a9360c830cabd7da3aed81abec43",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-cs-memory-investigation",
+      "review_domain": "computer_science",
+      "lineage_group": "service_ownership_and_systems",
+      "source_fingerprint": "62cfd2e412b13665df0c910ef76eba6c388136bbbb9b8cc2f3079c5b69d025de",
+      "immutable_record_sha256": "34e9ba987e3826cc2ec987d4a1efdbadef82625c6211f05a5824dd4003d29bcc",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-soc-team-attribution",
+      "review_domain": "cybersecurity",
+      "lineage_group": "security_inference_traps",
+      "source_fingerprint": "288238e61a2894910118e1f425182504ab26760e5a284076af6e729b3fcea069",
+      "immutable_record_sha256": "95894c3d9dc2da1ece7d491ddcc882e80a58b0a83df2d205d890a47714b1799b",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-ee-control-adopted",
+      "review_domain": "electrical_embedded",
+      "lineage_group": "arduino_progression",
+      "source_fingerprint": "59634763471014f00152faa97e860b4afaf72bc2fa8ef3606fce7c68aa05fdc3",
+      "immutable_record_sha256": "a00251537885b5fc607aa91bb97830d6d6f9c0f2530b3e1d6acbf2a7db652c20",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    },
+    {
+      "review_id": "hr-stage4b-inter-drone-mixed",
+      "review_domain": "interdisciplinary",
+      "lineage_group": "unmapped_and_ambiguous_work",
+      "source_fingerprint": "30e031be23184dfcc26b163b0789e5a231167625185025ff125dfbb1d9dc4418",
+      "immutable_record_sha256": "5b07c4eb09810b5b6d0dadbc655d9afbfb378f37130b0d99547cc1e6b8356c58",
+      "review_focus": [
+        "future_independent_evaluation",
+        "human_review_pending"
+      ]
+    }
+  ]
+}
